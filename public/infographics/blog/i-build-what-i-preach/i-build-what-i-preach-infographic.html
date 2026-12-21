@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Build What I Preach, and Only What I Need - Infographic</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --container-bg: #111827;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-gold: #fbbf24;
+            --accent-red: #ef4444;
+            --bench-wood: #2a1d10;
+            --paper: #f8f0dc;
+            --paper-ink: #3b2f1e;
+            --paper-rule: #dccdab;
+            --card-bg: #1f2937;
+            --border-color: #374151;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(245, 158, 11, 0.10) 0px, transparent 50%),
+                radial-gradient(at 50% 0%, rgba(251, 191, 36, 0.06) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.10) 0px, transparent 50%);
+            color: var(--text-primary);
+            padding: 40px 20px;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .infographic {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.14), transparent 60%),
+                        radial-gradient(circle at top left, rgba(245, 158, 11, 0.14), transparent 55%),
+                        linear-gradient(180deg, rgba(17, 24, 39, 1) 0%, rgba(31, 41, 55, 0.5) 100%);
+            padding: 60px 40px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #b45309, #047857);
+            color: #ffffff;
+            padding: 6px 20px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff 40%, #fde68a 72%, var(--accent-orange) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .content { padding: 50px 40px; }
+
+        .section-wrap { margin-bottom: 70px; }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 45px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: white;
+            position: relative;
+        }
+
+        .section-title .icon { font-size: 2rem; }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-orange);
+            border-radius: 9999px;
+            position: absolute;
+            bottom: -15px;
+        }
+
+        .section-lede {
+            text-align: center;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: -25px auto 30px auto;
+            font-size: 1rem;
+        }
+
+        .section-lede strong { color: var(--text-primary); }
+
+        .sub-head {
+            text-align: center;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: white;
+            margin: 36px 0 18px;
+        }
+
+        .punchline {
+            text-align: center;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+            background: rgba(245, 158, 11, 0.06);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            border-radius: 14px;
+            padding: 22px 24px;
+            margin-top: 28px;
+            text-wrap: balance;
+        }
+
+        .punchline span { color: var(--accent-gold); }
+
+        .src {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .link-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .link-chip {
+            display: inline-block;
+            font-size: 0.86rem;
+            font-weight: 600;
+            padding: 7px 15px;
+            border-radius: 9999px;
+            background: rgba(17, 24, 39, 0.6);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            color: #67e8f9;
+            text-decoration: none;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .link-chip:hover {
+            border-color: var(--accent-cyan);
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        /* Small uppercase label, coloured by its modifier */
+        .kicker {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-orange);
+        }
+
+        .kicker.green { color: #34d399; }
+        .kicker.red { color: #f87171; }
+        .kicker.grey { color: var(--text-secondary); }
+
+        .nowrap { white-space: nowrap; }
+
+        .pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-orange);
+            font-size: 1.3rem;
+        }
+
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .chip {
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 7px 15px;
+            border-radius: 9999px;
+            color: var(--text-primary);
+            background: rgba(17, 24, 39, 0.6);
+            border: 1px solid #465469;
+        }
+
+        .chip.keep {
+            color: #6ee7b7;
+            border-color: rgba(16, 185, 129, 0.6);
+            background: rgba(16, 185, 129, 0.12);
+        }
+
+        .after-note {
+            text-align: center;
+            max-width: 820px;
+            margin: 20px auto 0;
+            font-size: 0.96rem;
+            color: var(--text-secondary);
+        }
+
+        .after-note strong { color: var(--text-primary); }
+
+        /* One colour per AI agent, used on the task board and the staff badges */
+        .a1 { --agent: #fb923c; }
+        .a2 { --agent: #fbbf24; }
+        .a3 { --agent: #34d399; }
+        .a4 { --agent: #60a5fa; }
+
+        /* The workbench */
+        .thesis { margin-bottom: 70px; }
+
+        .thesis > .kicker {
+            text-align: center;
+            font-size: 0.75rem;
+            margin-bottom: 16px;
+        }
+
+        .bench {
+            background:
+                repeating-linear-gradient(91deg, rgba(251, 191, 36, 0.035) 0 2px, transparent 2px 34px),
+                linear-gradient(180deg, #33230f 0%, var(--bench-wood) 100%);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 20px;
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+        }
+
+        .bench-row {
+            display: grid;
+            grid-template-columns: 1fr 44px 1fr;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 28px;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.14);
+        }
+
+        .bench-row:last-child { border-bottom: none; }
+
+        .bench-row.head {
+            padding: 13px 28px;
+            background: rgba(0, 0, 0, 0.28);
+        }
+
+        .preach {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.08rem;
+            font-weight: 600;
+            line-height: 1.35;
+            color: #fde68a;
+        }
+
+        .preach-icon { font-size: 1.6rem; line-height: 1; flex-shrink: 0; }
+
+        .practise {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.96rem;
+            color: #e7dccb;
+        }
+
+        .tick {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            margin-top: 1px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #052e1f;
+            background: #34d399;
+        }
+
+        .thesis-note {
+            text-align: center;
+            max-width: 840px;
+            margin: 20px auto 0;
+            font-size: 0.98rem;
+            color: var(--text-secondary);
+        }
+
+        .thesis-note strong { color: var(--text-primary); }
+
+        /* The knife and its handle */
+        .saying {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            align-items: stretch;
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .saying-quote {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 32px 34px;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.13), rgba(17, 24, 39, 0.4));
+        }
+
+        .viet {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        .english { font-size: 1.05rem; color: var(--text-primary); }
+
+        .saying-aside {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(245, 158, 11, 0.3);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .knives {
+            display: grid;
+            grid-template-columns: 2.2fr 1fr;
+            background: linear-gradient(180deg, #33230f, var(--bench-wood));
+        }
+
+        .knife-group {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 24px 14px 20px;
+            text-align: center;
+        }
+
+        .knife-group + .knife-group { border-left: 2px dashed rgba(251, 191, 36, 0.25); }
+
+        .knife-group svg { width: auto; height: 220px; max-width: 100%; }
+
+        .knife-group p {
+            margin-top: 14px;
+            font-size: 0.86rem;
+            line-height: 1.4;
+            color: #d9c9ae;
+        }
+
+        .knife-group p strong { display: block; color: white; font-size: 0.95rem; }
+
+        .mirror {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .mirror-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .mirror-row + .mirror-row { border-top: 1px solid var(--border-color); }
+
+        .mirror-row > div { padding: 15px 24px; font-size: 0.95rem; }
+
+        .mirror-row > div:last-child {
+            color: #fca5a5;
+            background: rgba(239, 68, 68, 0.06);
+            border-left: 1px solid var(--border-color);
+        }
+
+        .mirror-row.head > div { padding: 11px 24px; background: rgba(17, 24, 39, 0.55); }
+
+        /* Tool cards */
+        .tool {
+            display: flex;
+            flex-direction: column;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--accent-orange);
+            border-radius: 18px;
+            padding: 26px 26px 24px;
+        }
+
+        .tool-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        .tool-icon { font-size: 2.1rem; line-height: 1; flex-shrink: 0; }
+
+        .tool h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            line-height: 1.25;
+            color: white;
+        }
+
+        .tool-intro {
+            font-size: 0.93rem;
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+        }
+
+        .tool-intro strong { color: var(--text-primary); }
+
+        .tool .kicker { margin-bottom: 10px; }
+
+        .tool-foot {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border-color);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .tool-foot strong { color: var(--text-primary); }
+
+        .screen {
+            background: #0a0f1a;
+            border: 1px solid #2b3648;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .screen-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 14px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            background: #141c2b;
+            border-bottom: 1px solid #2b3648;
+        }
+
+        .screen-bar i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #3b475c;
+        }
+
+        .screen-bar i:last-of-type { margin-right: 8px; }
+
+        .shelves {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .shelf {
+            padding: 14px 6px;
+            text-align: center;
+            font-size: 0.8rem;
+            line-height: 1.35;
+        }
+
+        .shelf + .shelf { border-left: 1px solid #1f2a3c; }
+        .shelf span { display: block; font-size: 1.35rem; line-height: 1.3; }
+
+        /* Who does what, in order: cyan is the AI, green is me */
+        .flow {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .flow li {
+            position: relative;
+            flex: 1;
+            padding: 11px 10px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 0.83rem;
+            line-height: 1.4;
+            background: rgba(6, 182, 212, 0.07);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+        }
+
+        .flow li.me {
+            background: rgba(16, 185, 129, 0.12);
+            border-color: rgba(16, 185, 129, 0.55);
+        }
+
+        .flow li.out { background: transparent; border-color: var(--border-color); }
+
+        .flow li + li::before {
+            content: '\27A4';
+            position: absolute;
+            left: -21px;
+            top: 50%;
+            width: 20px;
+            transform: translateY(-50%);
+            text-align: center;
+            font-size: 0.72rem;
+            color: var(--accent-orange);
+        }
+
+        .flow b {
+            display: block;
+            font-size: 0.7rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #67e8f9;
+        }
+
+        .flow .me b { color: #6ee7b7; }
+        .flow .out b { color: var(--text-secondary); }
+
+        .doors {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .door {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 14px 8px 12px;
+            text-align: center;
+            font-size: 0.83rem;
+            line-height: 1.35;
+            color: #fecaca;
+            background: linear-gradient(180deg, rgba(239, 68, 68, 0.13), rgba(239, 68, 68, 0.04));
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            border-bottom-width: 4px;
+            border-radius: 10px 10px 3px 3px;
+        }
+
+        .door span { display: block; font-size: 1.2rem; line-height: 1.4; }
+
+        .board { padding: 12px 14px 14px; }
+
+        .board-row {
+            display: grid;
+            grid-template-columns: 112px repeat(3, 1fr);
+            gap: 8px;
+            align-items: stretch;
+        }
+
+        .board-row + .board-row { margin-top: 8px; }
+
+        .board-col {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .board-name {
+            display: flex;
+            align-items: center;
+            font-size: 0.82rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .board-cell {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-height: 54px;
+            padding: 7px;
+            border-radius: 8px;
+            background: #131b2a;
+        }
+
+        .note {
+            height: 17px;
+            border-radius: 4px;
+            border-left: 5px solid var(--agent);
+            background: linear-gradient(#5a6985, #5a6985) 7px 50% / 58% 3px no-repeat #2a3548;
+        }
+
+        .plain-list { list-style: none; margin-bottom: 20px; }
+
+        .plain-list li {
+            display: flex;
+            gap: 10px;
+            padding: 5px 0;
+            font-size: 0.93rem;
+        }
+
+        .plain-list li::before { content: '\2713'; color: #34d399; font-weight: 700; }
+
+        .plain-list.built li::before { content: '+'; color: var(--accent-gold); }
+
+        .meter { margin-bottom: 20px; }
+
+        .meter-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .meter-head strong { color: var(--text-primary); }
+
+        .meter-track {
+            height: 18px;
+            border-radius: 9999px;
+            background: #0a0f1a;
+            border: 1px solid #2b3648;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            width: 94%;
+            height: 100%;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #047857, var(--accent-orange));
+        }
+
+        .self-ask {
+            margin-bottom: 20px;
+            padding: 16px 18px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            background: rgba(245, 158, 11, 0.07);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+        }
+
+        .self-ask strong {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+        }
+
+        .have-built {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 20px;
+        }
+
+        .page-mock {
+            display: grid;
+            background: var(--paper);
+            padding: 20px 22px 18px;
+        }
+
+        .page-line {
+            height: 7px;
+            margin-bottom: 11px;
+            border-radius: 4px;
+            background: #cbbb97;
+        }
+
+        .page-line.mark { background: #d99a14; box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.5); }
+
+        .page-note {
+            justify-self: end;
+            font-family: 'Caveat', cursive;
+            font-size: 1.25rem;
+            line-height: 1.1;
+            color: #b45309;
+            margin: -2px 0 9px;
+        }
+
+        .reader-tools {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 16px;
+            background: #141c2b;
+            border-top: 1px solid #2b3648;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        .reader-tools .aa { font-size: 0.9rem; }
+        .reader-tools .aa big { font-size: 1.35rem; }
+
+        .swatches { display: flex; gap: 7px; }
+
+        .swatches i {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid #4b5872;
+        }
+
+        .swatches i:first-child { border-color: var(--accent-orange); }
+
+        /* Paper lists: every line, heading included, is exactly one 44px rule tall */
+        .paper {
+            position: relative;
+            color: var(--paper-ink);
+            background:
+                linear-gradient(90deg, transparent 43px, rgba(220, 80, 60, 0.35) 43px 45px, transparent 45px),
+                repeating-linear-gradient(180deg, transparent 0 43px, var(--paper-rule) 43px 44px) 0 14px,
+                var(--paper);
+            border-radius: 6px;
+            padding: 14px 24px 14px 60px;
+            box-shadow: 0 18px 30px -14px rgba(0, 0, 0, 0.7);
+        }
+
+        .paper h3 {
+            height: 44px;
+            line-height: 48px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.12rem;
+            white-space: nowrap;
+        }
+
+        .paper ul { list-style: none; }
+
+        .paper li {
+            height: 44px;
+            line-height: 48px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .paper.endless ul {
+            -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 98%);
+            mask-image: linear-gradient(180deg, #000 45%, transparent 98%);
+        }
+
+        .paper .done { color: #047857; font-weight: 700; margin-right: 8px; }
+
+        .paper .stamp {
+            position: absolute;
+            right: 26px;
+            bottom: 30px;
+            transform: rotate(-9deg);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #047857;
+            border: 3px solid #047857;
+            border-radius: 8px;
+            padding: 4px 14px;
+        }
+
+        .ask { display: grid; gap: 14px; }
+
+        .ask-row {
+            display: grid;
+            grid-template-columns: 330px 1fr;
+            gap: 24px;
+            align-items: center;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 20px 26px;
+        }
+
+        .ask-row.short { border-color: rgba(16, 185, 129, 0.5); }
+
+        .ask-q {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.35;
+            color: white;
+        }
+
+        .ask-aside { font-size: 0.92rem; color: var(--text-secondary); align-self: center; }
+
+        .steps {
+            display: grid;
+            grid-template-columns: 1fr 34px 1fr 34px 1fr;
+            gap: 8px;
+            align-items: stretch;
+        }
+
+        .step {
+            position: relative;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 24px 20px 20px;
+            text-align: center;
+        }
+
+        .step.free { border-color: rgba(16, 185, 129, 0.5); }
+
+        .step-icon { font-size: 1.9rem; line-height: 1.2; }
+
+        .step h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            color: white;
+            margin: 6px 0 4px;
+        }
+
+        .step p { font-size: 0.9rem; color: var(--text-secondary); }
+
+        .price-tag {
+            position: absolute;
+            top: 16px;
+            right: -6px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #052e1f;
+            background: #34d399;
+            padding: 4px 14px 4px 18px;
+            clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%);
+        }
+
+        .swap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 22px;
+            text-align: center;
+        }
+
+        .swap > div { padding: 6px 22px; font-size: 0.95rem; color: var(--text-secondary); }
+
+        .swap strong {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.08rem;
+        }
+
+        .swap .down strong { color: #cbd5e1; }
+        .swap .up strong { color: #6ee7b7; }
+
+        /* Just in time */
+        .times {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 14px 28px;
+        }
+
+        .time-row {
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            gap: 20px;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .time-row + .time-row { border-top: 1px dashed var(--border-color); }
+
+        .time-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .time-name small {
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+        }
+
+        .time-track { display: flex; align-items: center; gap: 12px; }
+
+        .time-bar {
+            height: 34px;
+            border-radius: 6px;
+            background: var(--accent-orange);
+            flex-shrink: 0;
+        }
+
+        .time-bar.afternoon { width: 5%; }
+        .time-bar.days { width: 24%; }
+
+        .time-value { font-weight: 700; color: var(--accent-gold); }
+
+        .growing { display: flex; flex: 1; gap: 4px; }
+
+        .growing span {
+            flex: 1;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #1c1206;
+            background: var(--accent-orange);
+            border-radius: 6px;
+        }
+
+        .growing .next {
+            flex: 0.8;
+            color: var(--accent-gold);
+            background: transparent;
+            border: 2px dashed rgba(251, 191, 36, 0.5);
+        }
+
+        .times-note { text-align: center; }
+
+        .jit {
+            border-radius: 18px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            overflow: hidden;
+        }
+
+        .jit-stage {
+            height: 176px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .jit.workshop { border-color: rgba(16, 185, 129, 0.45); }
+
+        .workshop .jit-stage {
+            gap: 18px;
+            background: radial-gradient(circle at 50% 45%, rgba(251, 191, 36, 0.2), transparent 62%), #12201d;
+        }
+
+        .workshop .part { font-size: 2.7rem; line-height: 1; }
+        .workshop .hand { font-size: 3.2rem; line-height: 1; }
+        .workshop .chute { width: 90px; border-top: 4px dotted rgba(251, 191, 36, 0.65); }
+
+        /* Crates stacked to the ceiling, drawn as one repeating tile */
+        .warehouse .jit-stage {
+            background:
+                linear-gradient(180deg, rgba(10, 8, 5, 0.62), rgba(10, 8, 5, 0.12)),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='44'%3E%3Crect x='1.5' y='1.5' width='43' height='41' fill='%236b4a26' stroke='%2324180c' stroke-width='3'/%3E%3Cpath d='M7 7L39 37M39 7L7 37' stroke='%234f3519' stroke-width='6'/%3E%3Cpath d='M7 7H39V37H7Z' fill='none' stroke='%23845c30' stroke-width='5'/%3E%3C/svg%3E") 50% 100%;
+        }
+
+        .jit-text { padding: 20px 24px 22px; }
+
+        .jit-text h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.18rem;
+            color: white;
+            margin: 4px 0 6px;
+        }
+
+        .jit-text p { font-size: 0.93rem; color: var(--text-secondary); }
+        .jit-text p strong { color: var(--text-primary); }
+
+        .origin {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 24px;
+            padding: 20px 26px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+        }
+
+        .origin-icon { font-size: 2.1rem; line-height: 1; flex-shrink: 0; }
+        .origin p { font-size: 0.95rem; color: var(--text-secondary); }
+        .origin p strong { color: var(--text-primary); }
+
+        .pipes {
+            display: grid;
+            grid-template-columns: 1fr 40px 1.1fr 40px 1.25fr;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .pipe-in { display: grid; gap: 12px; }
+
+        .pipe {
+            padding: 14px 18px;
+            border-radius: 14px;
+            text-align: center;
+            font-size: 0.93rem;
+            color: var(--text-secondary);
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+        }
+
+        .pipe strong {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.06rem;
+            color: white;
+        }
+
+        .pipe.shared { border: 2px solid var(--accent-orange); padding: 26px 18px; }
+        .pipe.stopped { border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.08); padding: 26px 18px; }
+
+        /* The server */
+        .servers {
+            display: grid;
+            grid-template-columns: 1fr 50px 1fr;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .server {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 24px 26px;
+        }
+
+        .server.now { border-color: rgba(16, 185, 129, 0.5); }
+
+        .server h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            color: white;
+            margin: 2px 0 16px;
+        }
+
+        .rack {
+            height: 252px;
+            display: grid;
+            gap: 6px;
+            padding: 10px;
+            background: #080c15;
+            border: 3px solid #344157;
+            border-radius: 12px;
+        }
+
+        .unit {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 0 16px;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: white;
+            background: var(--unit);
+        }
+
+        .unit.u1 { --unit: #155e75; }
+        .unit.u2 { --unit: #065f46; }
+        .unit.u3 { --unit: #5b3a9b; }
+        .unit.u4 { --unit: #8a4b0f; }
+        .unit.u5 { --unit: #1e4a94; }
+
+        .unit.whole {
+            --unit: #7c4a0c;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2px;
+            text-align: center;
+            font-size: 1.15rem;
+        }
+
+        .unit small { font-size: 0.8rem; font-weight: 500; color: rgba(255, 255, 255, 0.85); }
+        .unit.whole small { font-size: 0.88rem; }
+
+        .bill { margin-top: 18px; }
+
+        .bill-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .bill-label strong { color: var(--text-primary); }
+
+        .bill-track {
+            display: flex;
+            gap: 3px;
+            height: 14px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .bill-track i { flex: 1; background: #2c3749; }
+        .bill-track i.pays { background: var(--accent-orange); }
+
+        .included {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 24px;
+            padding: 26px 30px;
+            border-radius: 18px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.09), rgba(17, 24, 39, 0.4));
+        }
+
+        .included .kicker { margin-bottom: 14px; }
+        .included .plain-list { margin-bottom: 0; }
+
+        .rice {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 8px 28px;
+        }
+
+        .rice-row {
+            display: grid;
+            grid-template-columns: 1fr 36px 1fr;
+            gap: 14px;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .rice-row + .rice-row { border-top: 1px dashed var(--border-color); }
+
+        .rice-row p { font-size: 0.96rem; color: var(--text-secondary); }
+
+        .rice-row p strong {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            color: white;
+        }
+
+        /* The team */
+        .badges {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+        }
+
+        .badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 14px 14px 18px;
+        }
+
+        /* Lanyard slot */
+        .badge::before {
+            content: '';
+            width: 42px;
+            height: 9px;
+            border-radius: 9999px;
+            background: var(--container-bg);
+            border: 1px solid #4b5872;
+            margin-bottom: 14px;
+        }
+
+        .badge-photo {
+            width: 74px;
+            height: 74px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.3rem;
+            border-radius: 14px;
+            border: 3px solid var(--agent);
+            background: #0a0f1a;
+            margin-bottom: 12px;
+        }
+
+        .badge h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.12rem;
+            line-height: 1.2;
+            color: white;
+        }
+
+        .badge-model { font-size: 0.84rem; font-weight: 600; color: var(--agent); }
+
+        .badge p {
+            margin-top: 10px;
+            padding-top: 10px;
+            width: 100%;
+            border-top: 1px dashed var(--border-color);
+            font-size: 0.84rem;
+            line-height: 1.45;
+            color: var(--text-secondary);
+            text-wrap: balance;
+        }
+
+        .badge.vacant { --agent: #9ca3af; background: transparent; border: 2px dashed #4b5872; }
+        .badge.vacant .badge-photo { border-style: dashed; color: var(--text-secondary); font-family: 'Outfit', sans-serif; }
+
+        .chat {
+            max-width: 780px;
+            margin: 26px auto 0;
+            display: grid;
+            gap: 12px;
+        }
+
+        .bubble {
+            max-width: 82%;
+            padding: 14px 20px;
+            font-size: 1rem;
+            border-radius: 18px;
+        }
+
+        .bubble b {
+            display: block;
+            font-size: 0.74rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .bubble.friends { justify-self: start; background: #2a3648; border-bottom-left-radius: 4px; }
+        .bubble.friends b { color: #b6c0ce; }
+        .bubble.reply { justify-self: end; background: #065f46; border-bottom-right-radius: 4px; }
+        .bubble.reply b { color: #a7f3d0; }
+
+        .duty {
+            border-radius: 18px;
+            padding: 22px 26px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+        }
+
+        .duty.mine { border-color: rgba(16, 185, 129, 0.5); }
+
+        .duty .kicker { margin-bottom: 12px; }
+        .duty p { font-size: 0.95rem; color: var(--text-secondary); }
+        .duty p strong { color: var(--text-primary); }
+        .duty .chips { margin-bottom: 12px; }
+
+        /* Nobody knows */
+        .forecast {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 30px;
+            align-items: center;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 24px 30px;
+        }
+
+        .forecast svg { width: 100%; max-width: 500px; height: auto; display: block; margin: 0 auto; }
+
+        .forecast text {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            fill: #b6c0ce;
+        }
+
+        .forecast .go { fill: #6ee7b7; font-weight: 700; }
+        .forecast .now { fill: var(--accent-gold); font-weight: 700; }
+
+        .forecast h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            line-height: 1.3;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .forecast p { font-size: 0.95rem; color: var(--text-secondary); }
+        .forecast p + p { margin-top: 10px; }
+        .forecast p strong { color: var(--text-primary); }
+
+        .year {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+        }
+
+        .year li {
+            position: relative;
+            padding: 36px 12px 0;
+            text-align: center;
+        }
+
+        .year li::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #465469;
+        }
+
+        .year li:first-child::before { left: 50%; }
+        .year li:last-child::before { right: 50%; }
+
+        .year li::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 50%;
+            width: 23px;
+            height: 23px;
+            box-sizing: border-box;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            background: var(--accent-orange);
+            border: 4px solid var(--container-bg);
+            box-shadow: 0 0 0 2px var(--accent-orange);
+        }
+
+        .year h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.04rem;
+            line-height: 1.3;
+            color: white;
+            margin: 2px 0 5px;
+        }
+
+        .year p { font-size: 0.86rem; line-height: 1.5; color: var(--text-secondary); }
+
+        .habit {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 24px 26px;
+        }
+
+        .habit h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            color: white;
+            margin-bottom: 14px;
+        }
+
+        .habit > p { font-size: 0.93rem; color: var(--text-secondary); }
+        .habit > p strong { color: var(--text-primary); }
+
+        .rounds { display: flex; align-items: center; gap: 6px; margin-bottom: 14px; }
+
+        .rounds span {
+            flex: 1;
+            padding: 7px 4px;
+            text-align: center;
+            font-size: 0.88rem;
+            font-weight: 600;
+            border-radius: 8px;
+            color: #fde68a;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+        }
+
+        .rounds i { font-style: normal; color: var(--accent-orange); }
+
+        .habit .chips { margin-bottom: 14px; }
+
+        /* Circle one line */
+        .circle-it {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 44px;
+            align-items: center;
+        }
+
+        .paper.wish { transform: rotate(-1.2deg); }
+
+        .paper .circled { position: relative; width: max-content; font-weight: 700; }
+
+        .paper .circled svg {
+            position: absolute;
+            left: -18px;
+            top: -4px;
+            width: calc(100% + 52px);
+            height: 54px;
+            overflow: visible;
+        }
+
+        .how { list-style: none; counter-reset: how; }
+
+        .how li {
+            counter-increment: how;
+            display: grid;
+            grid-template-columns: 42px 1fr;
+            gap: 16px;
+            padding: 15px 0;
+        }
+
+        .how li + li { border-top: 1px dashed var(--border-color); }
+
+        .how li::before {
+            content: counter(how);
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #1c1206;
+            background: var(--accent-orange);
+            border-radius: 50%;
+        }
+
+        .how h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.12rem;
+            line-height: 1.35;
+            color: white;
+        }
+
+        .how p { font-size: 0.93rem; color: var(--text-secondary); }
+
+        /* Takeaway */
+        .takeaway {
+            background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.14), transparent 65%),
+                        radial-gradient(circle at bottom left, rgba(245, 158, 11, 0.12), transparent 60%),
+                        linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            border-radius: 20px;
+            padding: 45px 40px;
+            text-align: center;
+        }
+
+        .takeaway h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.9rem;
+            font-weight: 800;
+            line-height: 1.3;
+            color: white;
+            margin-bottom: 14px;
+        }
+
+        .takeaway h3 span { color: var(--accent-gold); }
+
+        .takeaway p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .takeaway p strong { color: var(--text-primary); }
+
+        /* Footer */
+        .footer {
+            background: #111827;
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 8px; }
+
+        .footer a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover { text-decoration: underline; }
+
+        /* Five badges get too narrow before the rest of the page needs to stack */
+        @media (max-width: 1024px) {
+            .badges { grid-template-columns: repeat(6, 1fr); }
+            .badge { grid-column: span 2; }
+            .badge:nth-child(n + 4) { grid-column: span 3; }
+        }
+
+        @media (max-width: 900px) {
+            .header h1 { font-size: 2rem; }
+            .content { padding: 35px 20px; }
+            .section-title { font-size: 1.5rem; }
+
+            .pair,
+            .saying,
+            .ask-row,
+            .steps,
+            .swap,
+            .pipes,
+            .servers,
+            .included,
+            .forecast,
+            .circle-it { grid-template-columns: 1fr; }
+
+            .ask-row { gap: 14px; }
+            .time-row { grid-template-columns: 1fr; gap: 8px; }
+            .swap { gap: 14px; }
+            .included { gap: 24px; }
+
+            .steps .arrow,
+            .pipes .arrow,
+            .servers .arrow { transform: rotate(90deg); }
+
+            .year { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+            .year li { padding: 0 0 24px 40px; text-align: left; }
+            .year li:last-child { padding-bottom: 0; }
+            .year li::before,
+            .year li:first-child::before { left: 11px; right: auto; top: 0; bottom: 0; width: 3px; height: auto; }
+            .year li:first-child::before { top: 13px; }
+            .year li:last-child::before { right: auto; bottom: auto; height: 13px; }
+            .year li::after { left: 12.5px; }
+        }
+
+        @media (max-width: 560px) {
+            body { padding: 20px 10px; }
+            .header { padding: 40px 22px; }
+            .header h1 { font-size: 1.7rem; }
+            .header p { font-size: 1.02rem; }
+            .content { padding: 35px 16px; }
+            .section-title { font-size: 1.35rem; }
+
+            .bench-row { grid-template-columns: 1fr; gap: 10px; padding: 18px 20px; }
+            .bench-row.head,
+            .bench-row .arrow { display: none; }
+
+            .saying-quote { padding: 26px 22px; }
+            .viet { font-size: 1.45rem; }
+            .knife-group { padding: 20px 6px 18px; }
+            .knife-group svg { height: 172px; }
+
+            .mirror-row.head { display: none; }
+            .mirror-row { grid-template-columns: 1fr; }
+            .mirror-row > div { padding: 14px 20px; }
+            .mirror-row > div:last-child { border-left: none; border-top: 1px dashed rgba(239, 68, 68, 0.3); }
+
+            .tool { padding: 22px 18px 20px; }
+            .shelves { grid-template-columns: 1fr 1fr; }
+            .shelf:nth-child(3) { border-left: none; }
+            .shelf:nth-child(n + 3) { border-top: 1px solid #1f2a3c; }
+
+            .flow { flex-direction: column; gap: 22px; }
+            .flow li + li::before { left: 50%; top: -11px; transform: translate(-50%, -50%) rotate(90deg); }
+
+            .doors { gap: 8px; }
+            .board { padding: 12px 10px; }
+            .board-row { grid-template-columns: 78px repeat(3, 1fr); gap: 6px; }
+            .board-name { font-size: 0.76rem; }
+            .board-col { letter-spacing: 0; }
+            .have-built { grid-template-columns: 1fr; gap: 0; }
+
+            .paper { padding-left: 54px; padding-right: 12px; }
+            .paper li { font-size: 1.4rem; }
+            .paper .stamp { position: static; display: inline-block; margin: 14px 0 10px; }
+
+            .times { padding: 10px 18px; }
+            .growing { flex-wrap: wrap; }
+            .growing span,
+            .growing .next { flex: 1 1 45%; }
+
+            .origin { flex-direction: column; text-align: center; padding: 20px; }
+            .server { padding: 20px 18px; }
+            .unit { padding: 0 12px; }
+            .included { padding: 22px 20px; }
+
+            .rice { padding: 6px 20px; }
+            .rice-row { grid-template-columns: 1fr; gap: 6px; }
+            .rice-row .arrow { transform: rotate(90deg); justify-self: start; }
+
+            .badge,
+            .badge:nth-child(n + 4) { grid-column: span 3; }
+            .badge.vacant { grid-column: span 6; }
+            .bubble { max-width: 94%; }
+
+            .forecast { padding: 18px; gap: 18px; }
+            .forecast text { font-size: 18px; }
+            .takeaway { padding: 35px 22px; }
+            .takeaway h3 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="infographic">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-badge">Skill-Wanderer Journey</div>
+            <h1 id="infographic-title">I Build What I Preach,<br>and Only What I Need</h1>
+            <p>I keep giving people the same few pieces of advice about software and AI, so it is fair to ask whether I follow them myself. Here is the check: four tools I built because I needed them, and an AI team that never asks for a raise but keeps asking for shorter hours.</p>
+        </div>
+
+        <div class="content">
+
+            <!-- The workbench -->
+            <div class="thesis">
+                <span class="kicker">The whole post, on one workbench</span>
+                <div class="bench">
+                    <div class="bench-row head">
+                        <span class="kicker">What I preach</span>
+                        <span></span>
+                        <span class="kicker green">What I do about it</span>
+                    </div>
+                    <div class="bench-row">
+                        <div class="preach"><span class="preach-icon">🧰</span>Software is useful.</div>
+                        <div class="arrow" aria-hidden="true">&#10148;</div>
+                        <div class="practise"><span class="tick" aria-hidden="true">&#10003;</span>My own work now runs on software I built.</div>
+                    </div>
+                    <div class="bench-row">
+                        <div class="preach"><span class="preach-icon">🎯</span>Build what you need now, not what you want now.</div>
+                        <div class="arrow" aria-hidden="true">&#10148;</div>
+                        <div class="practise"><span class="tick" aria-hidden="true">&#10003;</span>Each of the four tools exists because something was missing, not because it looked good on a wish list.</div>
+                    </div>
+                    <div class="bench-row">
+                        <div class="preach"><span class="preach-icon">👀</span>Let AI do as much of the work as it can, but never without a supervisor.</div>
+                        <div class="arrow" aria-hidden="true">&#10148;</div>
+                        <div class="practise"><span class="tick" aria-hidden="true">&#10003;</span>Nothing leaves my desk until I have said yes.</div>
+                    </div>
+                    <div class="bench-row">
+                        <div class="preach"><span class="preach-icon">⛵</span>Be ready to adapt.</div>
+                        <div class="arrow" aria-hidden="true">&#10148;</div>
+                        <div class="practise"><span class="tick" aria-hidden="true">&#10003;</span>My own business has changed shape more than once this year.</div>
+                    </div>
+                </div>
+                <p class="thesis-note">Back in March I wrote that Skill-Wanderer practises what it preaches. That is a very easy sentence to write. <strong>This is how it is going, nine months on.</strong></p>
+            </div>
+
+            <!-- The knife and its handle -->
+            <div class="section-wrap">
+                <h2 class="section-title">
+                    <span class="icon">🔪</span>
+                    A Sharp Knife Cannot Whittle Its Own Handle
+                </h2>
+                <p class="section-lede">In Vietnam we have a saying about people who are very good at what they do, <strong>and who can help everyone except themselves.</strong></p>
+
+                <div class="saying">
+                    <div class="saying-quote">
+                        <p class="viet" lang="vi">Dao sắc không gọt được chuôi.</p>
+                        <p class="english">Even a sharp knife cannot whittle its own handle.</p>
+                        <span class="src">A Vietnamese saying</span>
+                        <p class="saying-aside">We say it about the excellent teacher whose own children refuse to study. In English, I believe, it is the shoemaker's children who go barefoot.</p>
+                    </div>
+                    <div class="knives">
+                        <div class="knife-group">
+                            <svg viewBox="0 0 270 240" role="img" aria-label="Three knives with smooth, polished handles">
+                                <defs>
+                                    <linearGradient id="steel" x1="0" x2="1">
+                                        <stop offset="0" stop-color="#8d99ab"/>
+                                        <stop offset="0.55" stop-color="#e5e9f0"/>
+                                        <stop offset="1" stop-color="#aeb8c6"/>
+                                    </linearGradient>
+                                    <linearGradient id="polished" x1="0" x2="1">
+                                        <stop offset="0" stop-color="#7c3f12"/>
+                                        <stop offset="0.45" stop-color="#d98a3d"/>
+                                        <stop offset="1" stop-color="#6b340d"/>
+                                    </linearGradient>
+                                    <g id="blade">
+                                        <path d="M-15 128 V40 Q-14 16 15 4 V128 Z" fill="url(#steel)"/>
+                                        <path d="M-15 128 V40 Q-14 16 15 4" fill="none" stroke="#ffffff" stroke-width="2"/>
+                                    </g>
+                                    <g id="fine-handle">
+                                        <rect x="-18" y="126" width="36" height="9" rx="3" fill="#c9a24b"/>
+                                        <path d="M-14 135 H14 C10 155 18 168 15 190 C13 206 20 214 17 226 Q0 238 -17 226 C-20 214 -13 206 -15 190 C-18 168 -10 155 -14 135 Z" fill="url(#polished)"/>
+                                        <circle cx="0" cy="152" r="3.2" fill="#f2d48a"/>
+                                        <circle cx="0" cy="182" r="3.2" fill="#f2d48a"/>
+                                        <circle cx="0" cy="212" r="3.2" fill="#f2d48a"/>
+                                    </g>
+                                </defs>
+                                <g transform="translate(45 0)"><use href="#blade"/><use href="#fine-handle"/></g>
+                                <g transform="translate(135 0)"><use href="#blade"/><use href="#fine-handle"/></g>
+                                <g transform="translate(225 0)"><use href="#blade"/><use href="#fine-handle"/></g>
+                            </svg>
+                            <p><strong>The handles it carves for others</strong>Smooth, balanced and polished</p>
+                        </div>
+                        <div class="knife-group">
+                            <svg viewBox="0 0 110 240" role="img" aria-label="One equally sharp knife with a rough, splintered block of wood for a handle">
+                                <g transform="translate(55 0)">
+                                    <use href="#blade"/>
+                                    <path d="M-23 126 L-10 130 L2 124 L12 131 L24 127 L21 150 L29 156 L22 163 L25 192 L20 199 L26 224 L12 230 L6 224 L-4 233 L-13 226 L-25 229 L-21 204 L-28 197 L-22 190 L-25 160 L-20 152 Z" fill="#b98d56"/>
+                                    <path d="M-14 136 L-17 220 M-3 134 L-6 226 M9 136 L6 218 M18 134 L15 222" fill="none" stroke="#7d5a30" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M24 156 L38 148 M-25 197 L-40 204 M22 199 L35 206" fill="none" stroke="#b98d56" stroke-width="3" stroke-linecap="round"/>
+                                </g>
+                            </svg>
+                            <p><strong>Its own</strong>Still a block of wood</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="sub-head">My industry is full of knives like that</h3>
+                <div class="mirror">
+                    <div class="mirror-row head">
+                        <div><span class="kicker green">For other people</span></div>
+                        <div><span class="kicker red">For ourselves</span></div>
+                    </div>
+                    <div class="mirror-row">
+                        <div>🌐 We build beautiful websites.</div>
+                        <div>Our own gather dust.</div>
+                    </div>
+                    <div class="mirror-row">
+                        <div>📄 We automate everybody's paperwork.</div>
+                        <div>Ours lives in a spreadsheet that nobody dares to open.</div>
+                    </div>
+                    <div class="mirror-row">
+                        <div>🤖 A founder sells the dream of a business run by AI agents.</div>
+                        <div>The security certificate on their own website had expired.</div>
+                    </div>
+                </div>
+                <div class="link-row">
+                    <a class="link-chip" href="/blog/the-middle-way-ai-is-neither-stupid-nor-a-silver-bullet">⚖️ The story of that founder: the middle way</a>
+                </div>
+
+                <div class="punchline">If I check other people that way, <span>it is only fair that you get to check me.</span></div>
+            </div>
+
+            <!-- Two tools for the work -->
+            <div class="section-wrap">
+                <h2 class="section-title">
+                    <span class="icon">💼</span>
+                    Two Tools for the Work
+                </h2>
+                <p class="section-lede">Implementation used to be the slow and expensive part, and now it is often the quickest part of the whole project. <strong>That also took away my last good excuse.</strong></p>
+
+                <div class="pair">
+                    <div class="tool">
+                        <div class="tool-head">
+                            <span class="tool-icon">🗂️</span>
+                            <h3>The client portal</h3>
+                        </div>
+                        <p class="tool-intro">One place where clients can sign in and see for themselves where things stand. <strong>My AI agents can use it too, through MCP,</strong> to handle the administration.</p>
+                        <div class="screen">
+                            <div class="screen-bar"><i></i><i></i><i></i>All the paperwork, in one portal</div>
+                            <div class="shelves">
+                                <div class="shelf"><span>💳</span>Payments</div>
+                                <div class="shelf"><span>🧾</span>Invoices</div>
+                                <div class="shelf"><span>🤝</span>Agreements</div>
+                                <div class="shelf"><span>⏰</span>Domain reminders</div>
+                            </div>
+                        </div>
+                        <span class="kicker">Who does what</span>
+                        <ol class="flow">
+                            <li><b>The AI</b>does the typing and hands me a draft</li>
+                            <li class="me"><b>Me</b>I approve the final version</li>
+                        </ol>
+                        <span class="kicker red">Locked, no matter how nicely the AI asks</span>
+                        <div class="doors">
+                            <div class="door"><span>🔒</span>Delete anything</div>
+                            <div class="door"><span>🔒</span>Send an agreement</div>
+                            <div class="door"><span>🔒</span>Sign an agreement</div>
+                        </div>
+                        <p class="tool-foot">AI cannot be left without a supervisor, <strong>and certainly not around a client's money.</strong></p>
+                    </div>
+
+                    <div class="tool">
+                        <div class="tool-head">
+                            <span class="tool-icon">📋</span>
+                            <h3>The task system</h3>
+                        </div>
+                        <p class="tool-intro">When several AI agents work for you at once, on several different projects, <strong>the hard part is remembering who is doing what.</strong> So I built something a little like Jira.</p>
+                        <div class="screen">
+                            <div class="screen-bar"><i></i><i></i><i></i>One board for each project</div>
+                            <div class="board" aria-hidden="true">
+                                <div class="board-row">
+                                    <span></span>
+                                    <span class="board-col">To do</span>
+                                    <span class="board-col">Doing</span>
+                                    <span class="board-col">Done</span>
+                                </div>
+                                <div class="board-row">
+                                    <span class="board-name">Skill-Wanderer</span>
+                                    <div class="board-cell"><span class="note a1"></span><span class="note a4"></span></div>
+                                    <div class="board-cell"><span class="note a3"></span></div>
+                                    <div class="board-cell"><span class="note a2"></span><span class="note a1"></span></div>
+                                </div>
+                                <div class="board-row">
+                                    <span class="board-name">A client</span>
+                                    <div class="board-cell"><span class="note a3"></span></div>
+                                    <div class="board-cell"><span class="note a2"></span><span class="note a4"></span></div>
+                                    <div class="board-cell"><span class="note a3"></span></div>
+                                </div>
+                                <div class="board-row">
+                                    <span class="board-name">Another client</span>
+                                    <div class="board-cell"><span class="note a4"></span></div>
+                                    <div class="board-cell"><span class="note a1"></span></div>
+                                    <div class="board-cell"><span class="note a4"></span><span class="note a3"></span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="kicker green">What it does for me</span>
+                        <ul class="plain-list">
+                            <li>Keeps every agent in check</li>
+                            <li>Does the remembering for me</li>
+                            <li>Gives the team one central place to look</li>
+                        </ul>
+                        <p class="tool-foot"><strong>The next step:</strong> open the boards to clients, so that they can see how their tasks are doing whenever they like.</p>
+                    </div>
+                </div>
+
+                <div class="punchline">The agents do most of the work, <span>and the last word stays with me.</span></div>
+            </div>
+
+            <!-- Two tools for the readers -->
+            <div class="section-wrap">
+                <h2 class="section-title">
+                    <span class="icon">📖</span>
+                    Two Tools for the Readers
+                </h2>
+                <p class="section-lede">One of these started with a nice problem to have. <strong>The other has nothing to do with business.</strong></p>
+
+                <div class="pair">
+                    <div class="tool">
+                        <div class="tool-head">
+                            <span class="tool-icon">📬</span>
+                            <h3>The newsletter</h3>
+                        </div>
+                        <p class="tool-intro">The email service I was using is free up to a limit, and the list is getting close to it. The obvious step was to pay for a bigger plan.</p>
+                        <div class="meter">
+                            <div class="meter-head"><span>Subscribers, getting close</span><strong>Free up to 1,000</strong></div>
+                            <div class="meter-track"><div class="meter-fill"></div></div>
+                        </div>
+                        <div class="self-ask"><strong>"Why should I rent that?"</strong>I could not come up with a good answer, so I built it instead.</div>
+                        <div class="have-built">
+                            <div>
+                                <span class="kicker green">Already had</span>
+                                <ul class="plain-list">
+                                    <li>Getting an email delivered, the hardest part, through Amazon SES</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <span class="kicker">Built the rest</span>
+                                <ul class="plain-list built">
+                                    <li>Keeping the list</li>
+                                    <li>Sending the newsletter</li>
+                                    <li>Unsubscribing with one click</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <span class="kicker">The same rule as the portal</span>
+                        <ol class="flow">
+                            <li><b>The AI</b>prepares it and sends me a test</li>
+                            <li class="me"><b>Me</b>I read it and say yes</li>
+                            <li class="out"><b>Everyone else</b>receives it only then</li>
+                        </ol>
+                        <p class="tool-foot">If you ever find a typo in one, <strong>please blame me and not the AI.</strong></p>
+                    </div>
+
+                    <div class="tool">
+                        <div class="tool-head">
+                            <span class="tool-icon">🪷</span>
+                            <h3>The reader app for Chánh Đạo</h3>
+                        </div>
+                        <p class="tool-intro">A non-profit site for learning about Buddhism that Skill-Wanderer helps to build. There were a lot of books on it. <strong>What it lacked was a good way to sit down and read them.</strong></p>
+                        <div class="screen" aria-hidden="true">
+                            <div class="page-mock">
+                                <div class="page-line" style="width: 96%"></div>
+                                <div class="page-line" style="width: 88%"></div>
+                                <div class="page-line mark" style="width: 78%"></div>
+                                <span class="page-note">come back to this one</span>
+                                <div class="page-line" style="width: 93%"></div>
+                                <div class="page-line" style="width: 64%; margin-bottom: 0"></div>
+                            </div>
+                            <div class="reader-tools">
+                                <span class="aa">A <big>A</big></span>
+                                <span class="swatches"><i style="background: #f8f0dc"></i><i style="background: #ffffff"></i><i style="background: #1a2130"></i></span>
+                                <span>🔖</span>
+                            </div>
+                        </div>
+                        <span class="kicker green">What a reader can do now</span>
+                        <ul class="plain-list">
+                            <li>Make the text larger and change the colour of the page</li>
+                            <li>Highlight a passage and write a note beside it</li>
+                            <li>Come back later to exactly where they stopped</li>
+                            <li>Save a whole book to a phone and read it with no internet at all</li>
+                        </ul>
+                        <p class="tool-foot">There is no money in this one, and there was never meant to be. <strong>People needed it and I was able to build it.</strong></p>
+                    </div>
+                </div>
+                <div class="link-row">
+                    <a class="link-chip" href="https://chanhdao.vn/thu-vien" target="_blank" rel="noopener noreferrer">🪷 Open the Chánh Đạo library</a>
+                </div>
+            </div>
+
+            <!-- Want and need -->
+            <div class="section-wrap">
+                <h2 class="section-title">
+                    <span class="icon">📝</span>
+                    The Want List Never Ends
+                </h2>
+                <p class="section-lede">Build what you need now, not what you want now. It is the advice my clients hear most often, <strong>and the reason has very little to do with software.</strong></p>
+
+                <div class="pair">
+                    <div class="paper endless">
+                        <h3>What we want</h3>
+                        <ul>
+                            <li>The big house</li>
+                            <li>The expensive car</li>
+                            <li>The expensive restaurant</li>
+                            <li>A bigger house</li>
+                            <li>A bigger one than that</li>
+                        </ul>
+                    </div>
+                    <div class="paper">
+                        <h3>What we need</h3>
+                        <ul>
+                            <li><span class="done">&#10003;</span>A decent house</li>
+                            <li><span class="done">&#10003;</span>Decent food every day</li>
+                            <li><span class="done">&#10003;</span>Not even a car, just a taxi</li>
+                        </ul>
+                        <span class="stamp">Finished</span>
+                    </div>
+                </div>
+
+                <h3 class="sub-head">Software is no different</h3>
+                <div class="ask">
+                    <div class="ask-row">
+                        <p class="ask-q">"What should your new app have?"</p>
+                        <div class="chips">
+                            <span class="chip">User accounts</span>
+                            <span class="chip">A dashboard</span>
+                            <span class="chip">Notifications</span>
+                            <span class="chip">A chatbot</span>
+                            <span class="chip">A mobile version</span>
+                            <span class="chip">And, of course, dark mode</span>
+                        </div>
+                    </div>
+                    <div class="ask-row short">
+                        <p class="ask-q">"Which of those would you use tomorrow morning?"</p>
+                        <div class="chips">
+                            <span class="chip keep">Well, probably this one</span>
+                            <span class="ask-aside">The list suddenly gets very short.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="sub-head">That is why I do not begin with a big plan and a big bill</h3>
+                <div class="steps">
+                    <div class="step">
+                        <span class="step-icon">💭</span>
+                        <h4>An idea</h4>
+                        <p>While an app is only an idea, everything on the list feels essential.</p>
+                    </div>
+                    <div class="arrow" aria-hidden="true">&#10148;</div>
+                    <div class="step free">
+                        <span class="price-tag">Free</span>
+                        <span class="step-icon">🪚</span>
+                        <h4>A working prototype</h4>
+                        <p>Something real in front of you that you can click on.</p>
+                    </div>
+                    <div class="arrow" aria-hidden="true">&#10148;</div>
+                    <div class="step free">
+                        <span class="price-tag">Free</span>
+                        <span class="step-icon">🌱</span>
+                        <h4>An MVP, where possible</h4>
+                        <p>The smallest version that does something useful in real life.</p>
+                    </div>
+                </div>
+                <div class="swap">
+                    <div class="down"><strong>The feature they could not live without</strong>often turns out to be one they never open.</div>
+                    <div class="up"><strong>Some small thing nobody had mentioned</strong>becomes the heart of it.</div>
+                </div>
+                <div class="link-row">
+                    <a class="link-chip" href="https://skill-wanderer.com/work-with-us/service-model" target="_blank" rel="noopener noreferrer">🪚 How the free prototype works</a>
+                </div>
+
+                <div class="punchline">The want list never ends, <span>but the need list is short enough to finish.</span></div>
+            </div>
+
+            <!-- Just in time -->
+            <div class="section-wrap">
+                <h2 class="section-title">
+                    <span class="icon">⏱️</span>
+                    Just in Time, and Nothing Goes to Waste
+                </h2>
+                <p class="section-lede">I treat myself like one of my own clients. There is no grand plan of all the software I would like to own one day. <strong>When I need something, I start to build it.</strong></p>
+
+                <div class="times">
+                    <div class="time-row">
+                        <div class="time-name">Task system<small>The first version</small></div>
+                        <div class="time-track"><div class="time-bar afternoon"></div><span class="time-value">One afternoon</span></div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-name">Newsletter<small>Empty folder to running service</small></div>
+                        <div class="time-track"><div class="time-bar days"></div><span class="time-value">Less than three days</span></div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-name">Client portal<small>The biggest, one need at a time</small></div>
+                        <div class="time-track">
+                            <div class="growing"><span>Payments</span><span>Invoices</span><span>Agreements</span><span class="next">Still growing</span></div>
+                        </div>
+                    </div>
+                </div>
+                <span class="src times-note">Bars are not to scale</span>
+
+                <h3 class="sub-head">Two ways to keep parts</h3>
+                <div class="pair">
+                    <div class="jit workshop">
+                        <div class="jit-stage" aria-hidden="true">
+                            <span class="part">⚙️</span><span class="chute"></span><span class="hand">🤲</span>
+                        </div>
+                        <div class="jit-text">
+                            <span class="kicker green">Just in time</span>
+                            <h4>The part arrives when the line needs it</h4>
+                            <p>In the amount it needs, and no earlier. Each tool in this post was built for a job that was already waiting for it, <strong>so nothing sits on a shelf.</strong></p>
+                        </div>
+                    </div>
+                    <div class="jit warehouse">
+                        <div class="jit-stage" aria-hidden="true"></div>
+                        <div class="jit-text">
+                            <span class="kicker red">Just in case</span>
+                            <h4>Mostly waste with a roof over it</h4>
+                            <p>Features fill up a warehouse too. Each one has to be maintained, updated and explained, <strong>and by the day you need it, the need has usually changed.</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="origin">
+                    <span class="origin-icon">🏭</span>
+                    <p>Toyota made <strong>just in time</strong> famous, and before I moved into tech I was an import and export manager at Toyota Tsusho, part of the Toyota group. I even won an MVP award there once, <strong>back when MVP did not yet mean minimum viable product to me.</strong></p>
+                </div>
+
+                <h3 class="sub-head">It is also how I learn: what the newsletter taught me</h3>
+                <div class="pipes">
+                    <div class="pipe-in">
+                        <div class="pipe"><strong>📬 Newsletter</strong>If too many emails bounce</div>
+                        <div class="pipe"><strong>🗂️ Client portal</strong>Invoices and reminders</div>
+                    </div>
+                    <div class="arrow" aria-hidden="true">&#10148;</div>
+                    <div class="pipe shared"><strong>One Amazon account</strong>One sending reputation, shared by both</div>
+                    <div class="arrow" aria-hidden="true">&#10148;</div>
+                    <div class="pipe stopped"><strong>⏸️ Amazon could pause all of it</strong>My clients' invoices and reminders would stop along with the newsletter</div>
+                </div>
+                <p class="after-note">No article ever made me care about bounce rates the way that did. It is also why the subscription form on this blog now checks <strong>that you are a person and not a bot.</strong></p>
+                <div class="link-row">
+                    <a class="link-chip" href="/blog/the-most-important-skill-in-tech-is-learning">🧠 The most important skill in tech is learning</a>
+                </div>
+
+                <div class="punchline">You can read about how email works for a week, or become responsible for a list of almost a thousand people. <span>The second one gets your full attention.</span></div>
+            </div>
+
+            <!-- A slice of the server -->
+            <div class="section-wrap">
+                <h2 class="section-title">
+                    <span class="icon">🖥️</span>
+                    From a Whole Server to a Slice of One
+                </h2>
+                <p class="section-lede">You can rent a whole physical machine, or a VPS: a private slice of one powerful machine that several customers share. <strong>I used to be the first. Now I am much more like the second.</strong></p>
+
+                <div class="servers">
+                    <div class="server">
+                        <span class="kicker grey">A few years ago</span>
+                        <h3>I was the whole machine</h3>
+                        <div class="rack">
+                            <div class="unit whole">One client<small>Everything had to be written by hand</small></div>
+                        </div>
+                        <div class="bill">
+                            <div class="bill-label"><span>What that client pays</span><strong>The whole bill</strong></div>
+                            <div class="bill-track" aria-hidden="true"><i class="pays"></i><i class="pays"></i><i class="pays"></i><i class="pays"></i><i class="pays"></i></div>
+                        </div>
+                    </div>
+                    <div class="arrow" aria-hidden="true">&#10148;</div>
+                    <div class="server now">
+                        <span class="kicker green">Today</span>
+                        <h3>Several clients share the capacity</h3>
+                        <div class="rack">
+                            <div class="unit u1">A client <small>🔒 private space</small></div>
+                            <div class="unit u2">A client <small>🔒 private space</small></div>
+                            <div class="unit u3">A client <small>🔒 private space</small></div>
+                            <div class="unit u4">A client <small>🔒 private space</small></div>
+                            <div class="unit u5">A client <small>🔒 private space</small></div>
+                        </div>
+                        <div class="bill">
+                            <div class="bill-label"><span>What each client pays</span><strong>A small part of it</strong></div>
+                            <div class="bill-track" aria-hidden="true"><i class="pays"></i><i></i><i></i><i></i><i></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="included">
+                    <div>
+                        <span class="kicker green">What now comes with the server</span>
+                        <div class="chips">
+                            <span class="chip">Import and export</span>
+                            <span class="chip">Development</span>
+                            <span class="chip">DevOps</span>
+                            <span class="chip">Solution architecture</span>
+                            <span class="chip">Project management</span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="kicker green">Come for a website, and also get</span>
+                        <ul class="plain-list">
+                            <li>Help setting up business email</li>
+                            <li>A second opinion on a tool before paying for it</li>
+                            <li>Someone to think a decision through with</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 class="sub-head">The white rice prediction, eight months later</h3>
+                <div class="rice">
+                    <div class="rice-row">
+                        <p><strong>🍚 Polished white rice</strong>Once a luxury for nobles</p>
+                        <div class="arrow" aria-hidden="true">&#10148;</div>
+                        <p><strong>In everybody's bowl</strong>Technology put it there</p>
+                    </div>
+                    <div class="rice-row">
+                        <p><strong>💻 Websites and basic software</strong>In April, I predicted they would go the same way</p>
+                        <div class="arrow" aria-hidden="true">&#10148;</div>
+                        <p><strong>Starting to come true</strong>At least in my own small corner, for people who could never have justified the old price</p>
+                    </div>
+                </div>
+                <p class="after-note">One thing to be careful about: squeeze too many customers onto one machine and you get a slow server and a lot of angry emails. <strong>The task system shows me how full the machine is before I promise a slice of it to somebody new.</strong></p>
+                <div class="link-row">
+                    <a class="link-chip" href="/blog/from-white-rice-to-websites-how-technology-turns-elite-services-into-everyday-tools">🍚 From white rice to websites</a>
+                    <a class="link-chip" href="/blog/the-price-of-independence">🧮 Renting a server vs running my own</a>
+                </div>
+
+                <div class="punchline">Each client gets more, <span>and each client pays less.</span></div>
+            </div>
+
+            <!-- The team -->
+            <div class="section-wrap">
+                <h2 class="section-title">
+                    <span class="icon">🤖</span>
+                    Four Employees Who Never Ask for a Raise
+                </h2>
+                <p class="section-lede">All that extra capacity has to come from somewhere. In my case, <strong>it comes from a team of four.</strong></p>
+
+                <div class="badges">
+                    <div class="badge a1">
+                        <span class="badge-photo" aria-hidden="true">🤖</span>
+                        <h4>Claude</h4>
+                        <span class="badge-model">Opus 5.5</span>
+                        <p>The brilliant colleague who only ever worked six hours a day</p>
+                    </div>
+                    <div class="badge a2">
+                        <span class="badge-photo" aria-hidden="true">🤖</span>
+                        <h4>Claude</h4>
+                        <span class="badge-model">Opus 5.5</span>
+                        <p>The other half of the first twins in the office</p>
+                    </div>
+                    <div class="badge a3">
+                        <span class="badge-photo" aria-hidden="true">🤖</span>
+                        <h4>Codex</h4>
+                        <span class="badge-model">GPT-6 Astra</span>
+                        <p>Now counts my ChatGPT questions as working hours</p>
+                    </div>
+                    <div class="badge a4">
+                        <span class="badge-photo" aria-hidden="true">🤖</span>
+                        <h4>Gemini</h4>
+                        <span class="badge-model">Gemini 4 Neon</span>
+                        <p>Has never asked for a raise either</p>
+                    </div>
+                    <div class="badge vacant">
+                        <span class="badge-photo" aria-hidden="true">?</span>
+                        <h4>Vacancy</h4>
+                        <span class="badge-model">Employee number five</span>
+                        <p>Most likely another Codex, if the others keep this up</p>
+                    </div>
+                </div>
+
+                <div class="chat">
+                    <div class="bubble friends"><b>My friends</b>You now have four employees who never ask for a raise.</div>
+                    <div class="bubble reply"><b>Me</b>True, but they do keep asking for shorter working hours.</div>
+                </div>
+                <p class="after-note">The companies behind these models will sometimes lower how much you are allowed to use them. <strong>That is what a request for shorter hours looks like.</strong></p>
+
+                <h3 class="sub-head">How the work is divided</h3>
+                <div class="pair">
+                    <div class="duty">
+                        <span class="kicker grey">🤖 Goes to the agents</span>
+                        <p><strong>The kind of work each of them is good at.</strong> Between them they let me work on several projects on the same day, and finish them quickly too.</p>
+                    </div>
+                    <div class="duty mine">
+                        <span class="kicker green">🧑 Stays with me</span>
+                        <div class="chips">
+                            <span class="chip keep">The briefing</span>
+                            <span class="chip keep">The checking</span>
+                            <span class="chip keep">The deciding</span>
+                        </div>
+                        <p>Somebody has to tell them <strong>what is worth doing.</strong></p>
+                    </div>
+                </div>
+                <div class="link-row">
+                    <a class="link-chip" href="/blog/leading-ai-agents-is-not-much-different-from-leading-people">👥 Leading AI agents is not much different from leading people</a>
+                </div>
+
+                <div class="punchline">Ask an AI agent for the big house and it will start pouring the concrete straight away, <span>without ever asking who is going to live there.</span></div>
+            </div>
+
+            <!-- Nobody knows -->
+            <div class="section-wrap">
+                <h2 class="section-title">
+                    <span class="icon">⛵</span>
+                    Nobody Knows How This Turns Out
+                </h2>
+                <p class="section-lede">Being ready to adapt is on the short list of things I preach, and the reason is simple: <strong>I do not know how this era will turn out.</strong></p>
+
+                <div class="forecast">
+                    <svg viewBox="0 0 430 300" role="img" aria-label="From today, four expert forecasts point confidently in four different directions, while a solid line moves forward in small steps, turning a little each time">
+                        <defs>
+                            <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8b98ab"/></marker>
+                            <marker id="tip-go" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#34d399"/></marker>
+                        </defs>
+                        <g fill="none" stroke="#8b98ab" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round">
+                            <path d="M34 150 Q150 136 236 30" marker-end="url(#tip)"/>
+                            <path d="M34 150 Q170 144 284 92" marker-end="url(#tip)"/>
+                            <path d="M34 150 Q170 160 284 212" marker-end="url(#tip)"/>
+                            <path d="M34 150 Q150 166 236 270" marker-end="url(#tip)"/>
+                        </g>
+                        <path d="M34 150 L80 144 L126 157 L172 145 L218 158 L268 149" fill="none" stroke="#34d399" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip-go)"/>
+                        <g fill="#1f2937" stroke="#34d399" stroke-width="3">
+                            <circle cx="80" cy="144" r="5.5"/><circle cx="126" cy="157" r="5.5"/><circle cx="172" cy="145" r="5.5"/><circle cx="218" cy="158" r="5.5"/>
+                        </g>
+                        <circle cx="34" cy="150" r="9" fill="#f59e0b"/>
+                        <text class="now" x="34" y="184" text-anchor="middle">Today</text>
+                        <text x="246" y="30">This week's expert</text>
+                        <text x="293" y="92">Another one</text>
+                        <text class="go" x="288" y="155">Small steps</text>
+                        <text x="293" y="224">And another</text>
+                        <text x="246" y="282">Next week's expert</text>
+                    </svg>
+                    <div>
+                        <h3>Every week somebody very qualified explains exactly where AI is heading</h3>
+                        <p>The next week somebody just as qualified explains the opposite. Some of them will be right about some things, but <strong>a plan that only works if the experts are right is a fragile plan.</strong></p>
+                        <p>The honest thing to offer is not a forecast. <strong>It is a way of working that still holds up when the forecast turns out to be wrong.</strong></p>
+                    </div>
+                </div>
+
+                <h3 class="sub-head">How often my own ground moved in 2026</h3>
+                <ol class="year">
+                    <li>
+                        <span class="kicker">February</span>
+                        <h4>The curriculum goes <span class="nowrap">AI-first</span></h4>
+                        <p>After some quiet thinking over the Tết holiday</p>
+                    </li>
+                    <li>
+                        <span class="kicker">March</span>
+                        <h4>Goodbye Moodle</h4>
+                        <p>We move to a learning platform of our own</p>
+                    </li>
+                    <li>
+                        <span class="kicker">Since then</span>
+                        <h4>The four tools arrive</h4>
+                        <p>One by one, while client work goes from a whole server to a slice of one</p>
+                    </li>
+                    <li>
+                        <span class="kicker">July</span>
+                        <h4>Three AI tools, three jobs</h4>
+                        <p>Specification and design, building, then testing</p>
+                    </li>
+                    <li>
+                        <span class="kicker">December</span>
+                        <h4>Four agents</h4>
+                        <p>Two of them on models that had not even been released in July</p>
+                    </li>
+                </ol>
+                <div class="link-row">
+                    <a class="link-chip" href="/blog/wanderers-log-3-the-tet-reflection-why-skill-wanderer-is-going-ai-first">🧭 Why we went AI-first</a>
+                    <a class="link-chip" href="/blog/wanderers-log-4-goodbye-moodle-hello-custom-lms">👋 Goodbye Moodle, hello custom LMS</a>
+                </div>
+
+                <h3 class="sub-head">With a client, adapting comes down to two habits</h3>
+                <div class="pair">
+                    <div class="habit">
+                        <h4>Build in small steps</h4>
+                        <div class="rounds" aria-hidden="true">
+                            <span>Round 1</span><i>&#10148;</i><span>Round 2</span><i>&#10148;</i><span>Round 3</span>
+                        </div>
+                        <p>Bigger projects grow in rounds of two weeks to a month, each adding what the client needs most at that moment. <strong>A change of course is never more than a few weeks away.</strong></p>
+                    </div>
+                    <div class="habit">
+                        <h4>Keep it in the client's hands</h4>
+                        <div class="chips">
+                            <span class="chip">🌐 They own their domain</span>
+                            <span class="chip">🔍 They can see the code</span>
+                            <span class="chip">🚚 They can move it elsewhere</span>
+                        </div>
+                        <p>Being able to adapt <strong>includes being able to adapt away from me.</strong></p>
+                    </div>
+                </div>
+
+                <div class="punchline">I cannot predict the AI era, <span>so I make sure I can adapt to it.</span></div>
+            </div>
+
+            <!-- Circle one line -->
+            <div class="section-wrap">
+                <h2 class="section-title">
+                    <span class="icon">✏️</span>
+                    Which Line Would You Circle?
+                </h2>
+                <p class="section-lede">If you would like to try this yourself, <strong>all you need is a piece of paper.</strong></p>
+
+                <div class="circle-it">
+                    <div class="paper wish">
+                        <h3>Everything I want it to have</h3>
+                        <ul>
+                            <li>User accounts</li>
+                            <li>A dashboard</li>
+                            <li>Notifications</li>
+                            <li class="circled">What I would use tomorrow
+                                <svg viewBox="0 0 330 54" preserveAspectRatio="none" aria-hidden="true"><path d="M40 10 C120 -2 290 -2 318 20 C338 42 200 54 110 50 C30 47 -6 36 6 20 C16 8 70 2 140 3" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+                            </li>
+                            <li>A chatbot</li>
+                            <li>A mobile version</li>
+                            <li>Dark mode</li>
+                        </ul>
+                    </div>
+                    <ol class="how">
+                        <li><div><h4>Write down everything you want</h4><p>The whole list for your next project.</p></div></li>
+                        <li><div><h4>Circle one line</h4><p>The one you would use tomorrow morning if it existed.</p></div></li>
+                        <li><div><h4>Build that one, and use it for a while</h4><p>Learn from it before you go back for the next.</p></div></li>
+                        <li><div><h4>Come back to the list</h4><p>It is not going anywhere, and I suspect that by then you will have crossed out half of it yourself.</p></div></li>
+                    </ol>
+                </div>
+                <p class="after-note">If the line you circled turns out to be a piece of software I can help with, <strong>the first prototype is free.</strong> That also makes it the easiest way to check whether I do what I preach.</p>
+                <div class="link-row">
+                    <a class="link-chip" href="https://skill-wanderer.com/contact" target="_blank" rel="noopener noreferrer">💬 Come and tell me about it</a>
+                </div>
+            </div>
+
+            <!-- Takeaway -->
+            <div class="takeaway">
+                <h3>Build what you need, learn from it,<br><span>and when the ground moves, move with it.</span></h3>
+                <p>The handle is coming along. I do not expect to ever finish it, because my own want list is as long as anybody's, and I still have to check which of the two lists I am holding. <strong>So tell me: which line would you circle?</strong></p>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Brought to you by <a href="https://skill-wanderer.com" target="_blank" rel="noopener noreferrer">Skill-Wanderer</a></p>
+            <p><a href="/blog/i-build-what-i-preach">&#8592; Read the full blog article</a></p>
+        </footer>
+    </div>
+</body>
+</html>
