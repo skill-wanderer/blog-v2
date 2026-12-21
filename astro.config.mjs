@@ -15,15 +15,15 @@ export default defineConfig({
     platformProxy: { enabled: true },
   }),
   env: {
-    // Newsletter (Resend). Read at build time from `.env` or the build
-    // environment and inlined into the server bundle, so the worker needs no
-    // runtime secrets. `context: 'server'` keeps them out of client code.
-    // Optional so builds without them still pass; /api/subscribe answers 503.
-    // RESEND_REPLY_TO is optional on its own; without it replies go to the sender.
+    // Newsletter. The two keys are Worker secrets: `access: 'secret'` makes the
+    // worker read them when it runs, so they are never part of the build.
+    // Optional: without the site key, /api/subscribe answers 503; without
+    // TURNSTILE_SECRET_KEY, the form's bot check is off.
+    // See docs/newsletter-subscription.md.
     schema: {
-      RESEND_API_KEY: envField.string({ context: 'server', access: 'public', optional: true }),
-      RESEND_FROM_EMAIL: envField.string({ context: 'server', access: 'public', optional: true }),
-      RESEND_REPLY_TO: envField.string({ context: 'server', access: 'public', optional: true }),
+      NEWSLETTER_API_URL: envField.string({ context: 'server', access: 'public', default: 'https://newsletter.skill-wanderer.com' }),
+      NEWSLETTER_SITE_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      TURNSTILE_SECRET_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },
   markdown: {
