@@ -1,7 +1,7 @@
 ---
 // EmailSubscription.astro
-// Newsletter subscription form. Posts to /api/subscribe, which adds the
-// address to the Resend audience and sends the welcome email.
+// Newsletter subscription form. Posts to /api/subscribe, which passes the
+// address on to the newsletter service. The service sends the welcome email.
 ---
 
 <section class="bg-skill-wanderer-darkest py-16 border-t border-dark">
@@ -70,6 +70,9 @@
           </div>
         </form>
 
+        <!-- Turnstile's widget, which stays empty unless Cloudflare wants a click -->
+        <div id="turnstile-box" class="flex justify-center"></div>
+
         <!-- Privacy Note -->
         <p class="text-sm text-skill-wanderer-text-dark-muted mt-6">
           🔒 Your email is safe with me. I respect your privacy and will never spam you. 
@@ -127,6 +130,8 @@
 </section>
 
 <script>
+  import { getTurnstileToken, turnstileSiteKey } from '../lib/turnstile-widget';
+
   document.addEventListener('DOMContentLoaded', function () {
     const form = document.getElementById('email-subscription-form') as HTMLFormElement;
     const emailInput = document.getElementById('email') as HTMLInputElement;
@@ -137,6 +142,7 @@
     const successText = document.getElementById('success-text') as HTMLSpanElement;
     const errorMessage = document.getElementById('error-message') as HTMLElement;
     const errorText = document.getElementById('error-text') as HTMLSpanElement;
+    const turnstileBox = document.getElementById('turnstile-box') as HTMLElement;
 
     if (!form) return;
 
@@ -157,12 +163,22 @@
         setLoading(true);
         hideMessages();
 
-        // The server adds the address to the Resend audience and sends the
-        // welcome email. There is no confirmation step to click through.
+        let turnstileToken: string | undefined;
+        if (turnstileSiteKey) {
+          try {
+            turnstileToken = await getTurnstileToken(turnstileSiteKey, turnstileBox);
+          } catch {
+            showError('The security check failed. Please try again, or pause your ad blocker for this page.');
+            return;
+          }
+        }
+
+        // The server passes the address on to the newsletter service, which
+        // sends the welcome email. There is no confirmation step to click through.
         const response = await fetch('/api/subscribe', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email }),
+          body: JSON.stringify({ email, turnstileToken }),
         });
 
         const result = await response.json().catch(() => ({}));
