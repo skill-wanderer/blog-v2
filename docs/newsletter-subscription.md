@@ -1,4 +1,4 @@
-# Newsletter Subscription (Resend)
+# Newsletter Subscription
 
 How the email subscription form on the blog works, and what has to be configured
 for it to run.
@@ -7,112 +7,114 @@ for it to run.
 
 1. A visitor enters an email in the form rendered by
    `src/components/EmailSubscription.astro`.
-2. The browser posts `{ "email": "..." }` to `POST /api/subscribe`
-   (`src/pages/api/subscribe.ts`), which runs server side on the Cloudflare
-   Worker.
-3. The route looks up the account's audience and adds the address to it
-   straight away.
-4. The route sends **one welcome email** through Resend.
-5. The form shows a success message.
+2. If Turnstile is on, Cloudflare checks that the visitor is not a bot and gives
+   the form a token. Most visitors see nothing; some have to tick a box.
+3. The browser posts `{ "email": "...", "turnstileToken": "..." }` to
+   `POST /api/subscribe` (`src/pages/api/subscribe.ts`), which runs server side on
+   the Cloudflare Worker.
+4. The route checks the token with Cloudflare, then passes the address on to
+   Skill-Wanderer's newsletter service
+   ([skill-wanderer-email-and-newsletter-be](https://github.com/skill-wanderer-core/skill-wanderer-email-and-newsletter-be)).
+5. The service adds the address to the list and sends **one welcome email**.
+6. The form shows a success message.
 
 There is **no confirmation email and no double opt-in**. The subscription is
-active the moment the form is submitted, and the only mail Resend sends from
-this endpoint is the welcome note.
+active the moment the form is submitted.
 
-Resend is the single source of truth for subscribers. Nothing is written to
-Firestore any more.
+The newsletter service is the single source of truth for subscribers. The blog
+stores nothing.
 
 ## Files
 
 | File | Role |
 |---|---|
 | `src/components/EmailSubscription.astro` | The form and its client-side script |
-| `src/pages/api/subscribe.ts` | Server route: validate, add contact, send welcome |
-| `src/lib/resend.ts` | Thin Resend REST client (`resolveAudienceId`, `addContact`, `sendEmail`) |
-| `src/lib/emails/welcome.ts` | HTML and plain-text welcome email |
+| `src/lib/turnstile-widget.ts` | Browser side of Turnstile: gets a token when the form is submitted |
+| `src/pages/api/subscribe.ts` | Server route: validate, check the token, add the subscriber |
+| `src/lib/turnstile.ts` | Server side of Turnstile: checks the token with Cloudflare |
+| `src/lib/newsletter.ts` | Client for the newsletter service |
 
-No npm package is needed; the Resend HTTP API is called with `fetch`, which
-works on the Cloudflare runtime.
+The welcome email lives in the newsletter service's repository, in
+`src/email/welcome/blog.ts`.
 
 ## Configuration
 
-Two required variables and one optional one.
-
 | Variable | Meaning |
 |---|---|
-| `RESEND_API_KEY` | Required. API key from <https://resend.com/api-keys>, with access to Audiences and Emails |
-| `RESEND_FROM_EMAIL` | Required. Sender, e.g. `Skill Wanderer <hello@skill-wanderer.com>`. The domain must be verified in Resend. Replies and unsubscribe requests go to this address unless `RESEND_REPLY_TO` is set |
-| `RESEND_REPLY_TO` | Optional. Reply-To address for the welcome email, e.g. a personal inbox when the sender is a no-reply address. When set, replies, the unsubscribe `mailto:` link and the `List-Unsubscribe` header all use it. It does not need a verified domain |
+| `NEWSLETTER_SITE_KEY` | Required, secret. The blog's key, the same as `SITE_KEY_BLOG` in the newsletter service's settings. It tells the service which site a subscriber came from |
+| `TURNSTILE_SECRET_KEY` | Secret. Turnstile's secret key, used by the route. Without it, the route doesn't check for bots |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Optional. Turnstile's site key, used by the form. Default: production's key, in `src/lib/turnstile-widget.ts`, or none in `astro dev` |
+| `NEWSLETTER_API_URL` | Optional. The newsletter service's address. Default: `https://newsletter.skill-wanderer.com` |
 
-There is no audience id to configure. The route calls `GET /audiences` and uses
-the account's oldest audience, which is the `General` one Resend creates with a
-new account. The result is cached per worker isolate, so it costs one extra API
-call after a cold start and nothing after that. If you keep several audiences in
-this account and subscribers should land in a newer one, set the id explicitly in
-`resolveAudienceId` in `src/lib/resend.ts`.
+Both Turnstile keys come from the same widget: *Skill-Wanderer newsletter forms*,
+in the Cloudflare dashboard under *Turnstile*. The other Skill-Wanderer sites use
+it too. It works on `skill-wanderer.com` and its subdomains, so a form on
+`localhost` needs a test key instead (see [Testing](#testing)).
 
-All three are **build-time** variables. They are declared in `env.schema` in
-`astro.config.mjs` as `context: 'server', access: 'public'`, which makes Astro
-read them during `astro build` and inline them into the worker bundle
-(`dist/_worker.js`). The worker reads nothing from its runtime bindings, so no
-Worker secrets are needed. `context: 'server'` means only server code can import
-them from `astro:env/server`; importing them in client code fails the build.
-`dist/.assetsignore` keeps `_worker.js` out of the public static assets.
+The two secrets are read **when the worker runs**. They are declared in
+`env.schema` in `astro.config.mjs` as `context: 'server', access: 'secret'`, so
+Astro leaves them out of the build, and only server code can import them from
+`astro:env/server`. Never commit real values.
 
-They are still secrets, so never commit real values. Anything that holds the
-built `dist/` folder or the deployed worker script contains the key, so changing
-any of them needs a rebuild and redeploy.
+**Production:** they are secrets of the Worker, under *Workers & Pages > blog-v2 >
+Settings > Variables and Secrets*, or with `npx wrangler secret put <name>`. A
+change takes effect without a new build, and deploys keep them. Build variables
+with these names do nothing.
 
 **Local development:** put them in `.env` (git-ignored, see `.env.example`).
-`astro dev`, `npm run preview` and `npm run deploy` all read it.
+`astro dev` and `npm run preview` both read it.
 
-**Production (Cloudflare Workers Builds):** add them under *Workers & Pages >
-blog-v2 > Settings > Build > Variables and secrets*. These are build variables,
-not the runtime *Variables and Secrets* on the Settings page. If you deploy
-from another CI, export them in the environment of the `astro build` step.
+The two optional ones are public. They are read at build time, from `.env` or the
+build variables, so changing one needs a new build.
 
-If either required variable is missing at build time the build still succeeds,
-the route answers `503`, and the form tells the visitor that subscriptions are
-temporarily unavailable. A missing `RESEND_REPLY_TO` changes nothing except
-where replies go.
+If `NEWSLETTER_SITE_KEY` is missing, the route answers `503`, and the form tells
+the visitor that subscriptions are temporarily unavailable.
 
 ## API reference
 
 `POST /api/subscribe`
 
-Request body:
+Request body (`turnstileToken` only matters when Turnstile is on):
 
 ```json
-{ "email": "reader@example.com" }
+{ "email": "reader@example.com", "turnstileToken": "..." }
 ```
 
 Responses:
 
 | Status | Body | When |
 |---|---|---|
-| `201` | `{ "message": "Subscribed.", "alreadySubscribed": false }` | New subscriber added, welcome email sent |
-| `200` | `{ "message": "You are already subscribed.", "alreadySubscribed": true }` | Address was already in the audience, no second welcome email |
+| `201` | `{ "message": "Subscribed.", "alreadySubscribed": false }` | New subscriber added; the service sends the welcome email |
+| `200` | `{ "message": "You are already subscribed.", "alreadySubscribed": true }` | Address was already on the list, no second welcome email |
 | `400` | `{ "error": "Please enter a valid email address." }` | Missing or malformed email |
-| `502` | `{ "error": "Something went wrong. Please try again later." }` | Resend rejected the contact, or the account has no audience |
-| `503` | `{ "error": "Subscriptions are temporarily unavailable. Please try again later." }` | Resend is not configured |
-
-A welcome email that fails to send does **not** fail the request: the person is
-already subscribed at that point, so the route returns `201` and logs the send
-error.
+| `403` | `{ "error": "The security check failed. Please try again." }` | Turnstile's token is missing, used or expired |
+| `502` | `{ "error": "Something went wrong. Please try again later." }` | The newsletter service or Cloudflare could not be reached, or the service refused the site key. The Worker's logs say which |
+| `503` | `{ "error": "Subscriptions are temporarily unavailable. Please try again later." }` | `NEWSLETTER_SITE_KEY` is not set on the Worker |
 
 ## Sending the newsletter itself
 
-The blog does not send campaign email. Write and send those as **broadcasts** in
-the Resend dashboard against the same audience. Broadcasts get Resend's own
-unsubscribe link automatically.
+The blog does not send campaign email. Newsletters go out through the newsletter
+service, from its MCP server or the admin panel. Its README describes both. The
+HTML in `newsletter/` works as it is: the service replaces the unsubscribe
+placeholder with each reader's own link.
 
 ## Testing
 
+To try the form without adding anyone to the real list, run the newsletter service
+locally (its README explains how; by default it only logs emails) and point the
+blog at it in `.env`:
+
 ```bash
-npm run dev
+NEWSLETTER_API_URL="http://localhost:8080"
+NEWSLETTER_SITE_KEY="<SITE_KEY_BLOG from the service's .env>"
+PUBLIC_TURNSTILE_SITE_KEY="1x00000000000000000000AA"
+TURNSTILE_SECRET_KEY="1x0000000000000000000000000000000AA"
 ```
 
-Then either use the form on any page, or call the route directly:
+The Turnstile keys above are
+[Cloudflare's test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/),
+which always pass. Then run `npm run dev` and use the form on any page, or leave
+the Turnstile keys out and call the route directly:
 
 ```bash
 curl -X POST http://localhost:4321/api/subscribe \
@@ -120,17 +122,13 @@ curl -X POST http://localhost:4321/api/subscribe \
   -d '{"email":"you@example.com"}'
 ```
 
-Check the audience at <https://resend.com/audiences> and the send at
-<https://resend.com/emails>.
-
 `npm run preview` runs the built worker under `wrangler dev`, which is the
 closest match to production.
 
 ## Worth knowing
 
-- The route has no rate limiting. If the form starts attracting abuse, put a
-  Cloudflare rate-limiting rule in front of `/api/subscribe`.
-- Unsubscribing from the welcome email is a `mailto:` link plus a
-  `List-Unsubscribe` header pointing at the reply-to address (or the sender
-  address when `RESEND_REPLY_TO` is unset). Broadcasts use Resend's hosted
-  unsubscribe page instead.
+- The route has no rate limiting of its own. Turnstile needs a fresh token for
+  every submission; if the form still attracts abuse, put a Cloudflare
+  rate-limiting rule in front of `/api/subscribe`.
+- Every email has a personal unsubscribe link, plus the headers behind Gmail's
+  one-click unsubscribe button. Both are handled by the newsletter service.
