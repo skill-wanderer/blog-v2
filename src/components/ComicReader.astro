@@ -1,0 +1,105 @@
+---
+interface Props {
+  title: string;
+  baseUrl: string;
+  pages: string[];
+}
+
+const { title, baseUrl, pages } = Astro.props;
+---
+
+<comic-reader class="not-prose block my-6" role="region" aria-label={title}>
+  {pages.map((description, index) => (
+    <a
+      href={`${baseUrl}/page-${index + 1}.webp`}
+      target="_blank"
+      rel="noopener"
+      class="block overflow-auto cursor-zoom-in"
+      aria-label={`Open page ${index + 1} at full size. ${description}`}
+    >
+      <img
+        src={`${baseUrl}/page-${index + 1}.webp`}
+        alt={description}
+        width="2688"
+        height="1512"
+        loading="lazy"
+        class="w-full h-auto rounded-lg border border-light"
+      />
+    </a>
+  ))}
+  <div hidden class="mt-3 flex items-center justify-between gap-2 text-sm font-semibold">
+    <button type="button" data-prev>← Previous</button>
+    <span aria-live="polite" aria-atomic="true"></span>
+    <button type="button" data-next>Next →</button>
+  </div>
+</comic-reader>
+
+<style>
+  [hidden] { display: none; }
+  a.zoomed { cursor: zoom-out; max-height: 65vh; }
+  a.zoomed img { width: 1250px; max-width: none; }
+  button {
+    @apply rounded-lg bg-skill-wanderer-primary-dark px-3 py-3 text-white enabled:hover:bg-skill-wanderer-darkest disabled:opacity-40;
+  }
+</style>
+
+<script>
+  class ComicReader extends HTMLElement {
+    connectedCallback() {
+      const pages = this.querySelectorAll('a');
+      const controls = this.querySelector('div')!;
+      const previous = this.querySelector<HTMLButtonElement>('[data-prev]')!;
+      const next = this.querySelector<HTMLButtonElement>('[data-next]')!;
+      const counter = this.querySelector('span')!;
+      let current = 0;
+
+      const setZoom = (page: HTMLAnchorElement, zoomed: boolean) => {
+        page.classList.toggle('zoomed', zoomed);
+        const label = page.querySelector('img')!.alt;
+        page.setAttribute('aria-label', `${zoomed ? 'Zoom out' : 'Zoom in'}. ${label}`);
+      };
+
+      pages.forEach((page) => {
+        setZoom(page, false);
+        page.onclick = (event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          const bounds = page.getBoundingClientRect();
+          const zoomed = !page.classList.contains('zoomed');
+          setZoom(page, zoomed);
+          if (zoomed && event.detail) {
+            // Keep the panel the reader tapped in view.
+            page.scrollLeft = (event.clientX - bounds.left) / bounds.width * page.scrollWidth - page.clientWidth / 2;
+            page.scrollTop = (event.clientY - bounds.top) / bounds.height * page.scrollHeight - page.clientHeight / 2;
+          }
+        };
+      });
+
+      const show = (index: number) => {
+        if (index < 0 || index >= pages.length) return;
+        const focused = document.activeElement;
+        setZoom(pages[current], false);
+        current = index;
+        pages.forEach((page, i) => page.hidden = i !== current);
+        counter.textContent = `Page ${current + 1} of ${pages.length}`;
+        previous.disabled = current === 0;
+        next.disabled = current === pages.length - 1;
+        if (focused === previous && previous.disabled) next.focus({ preventScroll: true });
+        if (focused === next && next.disabled) previous.focus({ preventScroll: true });
+        if (focused instanceof HTMLAnchorElement && this.contains(focused)) pages[current].focus({ preventScroll: true });
+      };
+
+      previous.onclick = () => show(current - 1);
+      next.onclick = () => show(current + 1);
+      this.onkeydown = (event) => {
+        if (event.altKey || event.metaKey || event.ctrlKey) return;
+        if (event.target === pages[current] && pages[current].classList.contains('zoomed')) return;
+        if (event.key === 'ArrowLeft') show(current - 1);
+        if (event.key === 'ArrowRight') show(current + 1);
+      };
+      show(0);
+      controls.hidden = false;
+    }
+  }
+  customElements.define('comic-reader', ComicReader);
+</script>
