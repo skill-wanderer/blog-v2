@@ -28,3 +28,7 @@ design/
 
 # cloudflare worker local secrets
 .dev.vars
+
+# linkedin and newsletter editions
+/linkedin/
+/newsletter/
