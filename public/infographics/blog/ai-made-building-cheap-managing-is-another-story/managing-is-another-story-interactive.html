@@ -1,0 +1,2113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Made Building Cheap. Managing Is Another Story. - Interactive</title>
+    <meta name="description" content="Three things to play with: a robot that cooks dinner in five minutes, five robots that build a road side by side, and a piece of paper with three lines on it for your own next step.">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* The palette of the dojo's lesson artwork */
+        :root {
+            --deep: #14142a;
+            --night: #1a1a2e;
+            --dusk: #262648;
+            --slate: #45456f;
+            --mist: #a3a6c7;
+            --cream: #f7f1e3;
+            --skin: #ffe6d0;
+            --orange: #ff6b35;
+            --ember: #c9491c;
+            --sun: #ffd93d;
+            --leaf: #7bd389;
+            --paper: #f8f0dc;
+            --paper-back: #efe4c8;
+            --ink: #3b2f1e;
+            --pencil: #7a6a50;
+            --rule: #dccdab;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html.awake { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background-color: #0d0d1a;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(255, 107, 53, 0.13) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(255, 217, 61, 0.08) 0px, transparent 50%);
+            background-repeat: no-repeat;
+            color: #e6e4f0;
+            padding: 40px 20px;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        a { color: var(--sun); }
+
+        .page {
+            max-width: 1032px;
+            margin: 0 auto;
+            background: #17172b;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        /* ---- Header ---- */
+        .header {
+            padding: 56px 40px 40px;
+            text-align: center;
+            background:
+                radial-gradient(circle at top right, rgba(255, 217, 61, 0.1), transparent 55%),
+                radial-gradient(circle at top left, rgba(255, 107, 53, 0.16), transparent 55%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-badge {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 6px 20px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #b8410f, #b45a0c);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .header h1 {
+            margin-bottom: 15px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.15;
+            background: linear-gradient(135deg, #ffffff 40%, var(--sun) 78%, var(--orange) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* A sentence each, so that neither leaves a single word on its last line */
+        .header h1 span { display: block; text-wrap: balance; }
+
+        .header p { max-width: 720px; margin: 0 auto; color: var(--mist); font-size: 1.12rem; }
+
+        .parts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; list-style: none; }
+        .parts a {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 16px 7px 8px;
+            border: 1px solid rgba(255, 107, 53, 0.4);
+            border-radius: 9999px;
+            color: #e6e4f0;
+            font-size: 0.93rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .parts a:hover { border-color: var(--orange); background: rgba(255, 107, 53, 0.12); }
+        .parts b {
+            display: grid;
+            width: 24px;
+            height: 24px;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--orange);
+            color: var(--night);
+            font-size: 0.82rem;
+        }
+
+        /* ---- A scene: title, picture, what just happened, buttons ---- */
+        .content { padding: 48px 40px; }
+
+        .scene { margin-bottom: 72px; scroll-margin-top: 20px; }
+        .scene h2 {
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            line-height: 1.25;
+            color: #fff;
+        }
+        .scene > p { max-width: 68ch; margin: 14px 0 20px; color: #c9c7da; }
+
+        .card { overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; background: var(--deep); }
+        .bar { padding: 16px 24px 18px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+        .say { min-height: 3.2rem; }
+        .say-text { display: block; animation: say 0.25s ease; }
+        .actions { display: flex; flex-wrap: wrap; gap: 12px; min-height: 42px; margin-top: 12px; }
+
+        .btn {
+            padding: 11px 21px;
+            border: 1px solid transparent;
+            border-radius: 50px;
+            font: 600 0.95rem/1.1 'Inter', 'Segoe UI', sans-serif;
+            color: #fff;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s;
+        }
+        .btn-primary { background: linear-gradient(135deg, #cc4a16, #b23c0c); box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3); }
+        .btn-primary:hover { transform: translateY(-2px); }
+        .btn-outline { border-color: rgba(255, 107, 53, 0.45); background: transparent; color: #e6e4f0; }
+        .btn-outline:hover { border-color: var(--orange); background: rgba(255, 107, 53, 0.12); }
+        .btn[aria-disabled='true'] { opacity: 0.4; cursor: default; transform: none; }
+        .btn:focus-visible, .link-chip:focus-visible, .parts a:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+
+        .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+        .link-chip {
+            padding: 8px 16px;
+            border: 1px solid rgba(255, 217, 61, 0.3);
+            border-radius: 9999px;
+            color: var(--sun);
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .link-chip:hover { background: rgba(255, 217, 61, 0.1); }
+
+        /* ---- The stage: everything on it is placed in stage units and scaled as one picture ---- */
+        .stage {
+            position: relative;
+            margin: 0 auto;
+            overflow: hidden;
+            outline: none;
+            background: var(--night);
+            color: var(--cream);
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+        .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+        .layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+        .layer.front { z-index: 40; pointer-events: none; }
+        .group { display: contents; }
+
+        .zone {
+            position: absolute;
+            z-index: 5;
+            border: 2px dashed transparent;
+            border-radius: 18px;
+            background: transparent;
+            pointer-events: none;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+        .zone.open { border-color: rgba(247, 241, 227, 0.4); }
+        .zone.over { border-color: var(--sun); background: rgba(255, 217, 61, 0.1); }
+        .choosing .zone { z-index: 35; cursor: pointer; pointer-events: auto; }
+        .choosing .zone:hover, .choosing .zone:focus-visible { outline: none; border-color: var(--sun); background: rgba(255, 217, 61, 0.14); }
+
+        .token {
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: 10;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            line-height: 1.2;
+            cursor: grab;
+            touch-action: none;
+            will-change: transform;
+        }
+        .token:disabled { cursor: default; touch-action: auto; pointer-events: none; }
+        .token.held { z-index: 30; cursor: grabbing; }
+        .token:focus-visible { outline: none; }
+        .choosing .token:not(.held) { pointer-events: none; }
+        .token-body { display: block; transition: transform 0.18s ease, filter 0.18s ease; animation: pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) backwards; }
+        .token:enabled:hover .token-body { transform: translateY(-2px); }
+        .token.held .token-body { transform: scale(1.08); filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.45)); }
+        .token:focus-visible .token-body { outline: 3px solid var(--sun); outline-offset: 4px; border-radius: 14px; }
+
+        .hand {
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: 45;
+            width: 36px;
+            height: 36px;
+            color: var(--cream);
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.7));
+            opacity: 0;
+            pointer-events: none;
+            animation: hand 3.4s ease-in-out 1s infinite;
+        }
+
+        .limb { transition: transform 0.35s cubic-bezier(0.3, 1.3, 0.5, 1); }
+        .walking .limb { transition: none; }
+        .fade { animation: fade 0.5s backwards; }
+
+        .closing {
+            position: absolute;
+            left: 50%;
+            z-index: 20;
+            transform: translateX(-50%);
+            text-align: center;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+            text-wrap: balance;
+            animation: fade 0.9s 0.3s backwards;
+        }
+        .closing em { display: block; color: var(--sun); font-style: normal; }
+
+        /* ---- Dinner: a dish on a card ---- */
+        .dish {
+            position: relative;
+            display: grid;
+            grid-template-rows: 1fr auto;
+            justify-items: center;
+            border: 2px solid var(--cream);
+            border-radius: 13px;
+            background: var(--cream);
+            padding: 5px 5px 7px;
+            color: var(--night);
+            font-size: 12.5px;
+            font-weight: 700;
+            text-align: center;
+            transition: opacity 0.4s;
+        }
+        .dish svg { overflow: visible; }
+        .dish.out { border-color: #8f8da6; background: #8f8da6; }
+        .dish.out svg { opacity: 0.45; }
+        .dish b {
+            position: absolute;
+            left: 50%;
+            top: 34%;
+            border-radius: 5px;
+            background: var(--ember);
+            padding: 4px 8px;
+            color: #fff;
+            font-size: 12.5px;
+            white-space: nowrap;
+            transform: translate(-50%, -50%) rotate(-9deg);
+            animation: stamp 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+        }
+        .ask {
+            display: grid;
+            align-content: center;
+            justify-items: center;
+            gap: 3px;
+            border: 2px dashed var(--sun);
+            border-radius: 13px;
+            background: #32325a;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--cream);
+        }
+        .ask svg { width: 34px; height: 34px; color: var(--sun); }
+        .ask.nudge { animation: nudge 1.8s ease-in-out infinite; }
+
+        /* ---- The road: what you can see from here, and a possible next step ---- */
+        .ahead { position: absolute; font-size: 14.5px; font-weight: 600; line-height: 1.35; animation: fade 0.5s backwards; }
+        .ahead b { color: var(--sun); }
+        .option {
+            display: grid;
+            place-items: center;
+            border: 2px solid var(--night);
+            border-radius: 12px;
+            background: var(--cream);
+            padding: 0 12px;
+            color: var(--night);
+            font-weight: 700;
+            line-height: 1.2;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ---- The piece of paper ---- */
+        .desk {
+            padding: 34px 28px 30px;
+            outline: none;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(255, 217, 61, 0.1), transparent 60%),
+                var(--night);
+        }
+        .sheets { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 26px; }
+        .sheet { flex: 0 1 480px; min-width: 0; pointer-events: none; transition: margin-top 0.75s cubic-bezier(0.5, 0, 0.3, 1); }
+        .sheet > * { pointer-events: auto; }
+        .turner { position: relative; z-index: 0; }
+        /* The shadow lies under the paper. A filter around it would make Safari fold the paper flat. */
+        .front-side::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            border-radius: 4px;
+            box-shadow: 0 16px 28px rgba(0, 0, 0, 0.45);
+            transition: top 0.75s cubic-bezier(0.5, 0, 0.3, 1);
+        }
+        .front-side.folded::before { top: var(--flap, 128px); }
+        .pair { display: grid; grid-auto-rows: 1fr; perspective: 1300px; }
+
+        .panel {
+            position: relative;
+            min-height: 128px;
+            padding: 13px 20px 12px 50px;
+            background:
+                linear-gradient(90deg, transparent 35px, rgba(224, 84, 84, 0.4) 35px 37px, transparent 37px),
+                var(--paper);
+            color: var(--ink);
+        }
+        .flap .panel { border-radius: 4px 4px 0 0; }
+        .panel.last { border-top: 1px dashed var(--rule); border-radius: 0 0 4px 4px; }
+
+        /* The top third folds towards the reader and covers the second line. Both are inside, so the back stays blank. */
+        .flap { position: relative; z-index: 2; display: grid; transform-origin: 50% 100%; transform-style: preserve-3d; transition: transform 0.75s cubic-bezier(0.5, 0, 0.3, 1); }
+        /* The side that faces away is hidden, from the moment the flap is upright */
+        .flap > * { -webkit-backface-visibility: hidden; backface-visibility: hidden; transition: visibility 0s 0.32s; }
+        .flap > .under, .folded .flap > .panel { visibility: hidden; }
+        .folded .flap > .under { visibility: visible; }
+        .flap > .under {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 0 0 3px 3px;
+            background: linear-gradient(180deg, #e3d6b4, var(--paper-back) 30%);
+            padding: 0 24px;
+            color: var(--pencil);
+            font: 700 1.4rem/1.15 'Caveat', cursive;
+            text-align: center;
+            transform: rotateX(180deg);
+        }
+        .folded .flap { transform: rotateX(-180deg); }
+
+        .panel label, .label { display: block; margin-bottom: 4px; color: #8a4a22; font-size: 0.83rem; font-weight: 700; line-height: 1.35; }
+        .panel textarea {
+            display: block;
+            width: 100%;
+            min-height: 66px;
+            resize: none;
+            overflow: hidden;
+            border: 0;
+            border-radius: 3px;
+            background: repeating-linear-gradient(transparent 0 32px, var(--rule) 32px 33px);
+            color: var(--ink);
+            font: 700 1.55rem/33px 'Caveat', cursive;
+            field-sizing: content;
+        }
+        .panel textarea::placeholder { color: #8f7f65; opacity: 1; }
+        .panel textarea:focus { outline: 2px solid rgba(201, 73, 28, 0.6); outline-offset: 2px; }
+        .hand-done { color: #8d7d63; font: 700 1.45rem/1.2 'Caveat', cursive; overflow-wrap: anywhere; }
+        .hand-done s { text-decoration-color: var(--ember); text-decoration-thickness: 2px; }
+        .was { margin-top: 2px; color: #706149; font-size: 0.8rem; line-height: 1.35; overflow-wrap: anywhere; }
+
+        .back-side { display: grid; border-radius: 4px; background: var(--paper-back); box-shadow: 0 16px 28px rgba(0, 0, 0, 0.45); color: var(--ink); }
+        .back-side .panel { min-height: 0; background: none; padding: 12px 22px; }
+        .back-side .panel + .panel { border-top: 1px dashed #d3c49e; }
+        .back-side textarea { min-height: 33px; }
+        .notes { flex: 0 1 330px; animation: fade 0.6s 0.5s backwards; pointer-events: auto; }
+        .notes .back-side { padding: 14px 20px 16px; gap: 9px; }
+        .notes .label { margin-bottom: 1px; }
+        .notes h3 { font: 700 0.95rem/1.3 'Inter', sans-serif; color: var(--ink); }
+        .notes p:not(.label) { font: 700 1.3rem/1.2 'Caveat', cursive; overflow-wrap: anywhere; }
+        .notes .blank { color: #8d7d63; }
+
+        .brief { max-width: 836px; margin: 26px auto 0; padding: 18px 20px 20px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px; background: rgba(255, 255, 255, 0.04); animation: fade 0.5s backwards; }
+        .brief h3 { font-size: 1.02rem; color: #fff; }
+        .brief > p { margin: 2px 0 14px; color: var(--mist); font-size: 0.93rem; }
+        .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin-bottom: 16px; }
+        .fields label { display: block; margin-bottom: 5px; font-size: 0.88rem; font-weight: 600; color: var(--cream); }
+        .fields textarea {
+            display: block;
+            width: 100%;
+            min-height: 62px;
+            resize: vertical;
+            border: 1px solid var(--slate);
+            border-radius: 9px;
+            background: var(--deep);
+            padding: 9px 11px;
+            color: #fff;
+            font: 400 0.95rem/1.45 'Inter', 'Segoe UI', sans-serif;
+        }
+        .fields textarea::placeholder { color: #8b8eb3; opacity: 1; }
+        .fields textarea:focus { outline: 2px solid var(--sun); outline-offset: 1px; }
+
+        .log { max-width: 836px; margin: 24px auto 0; list-style: none; }
+        .log li { display: flex; gap: 11px; padding: 7px 0; color: #c9c7da; font-size: 0.94rem; line-height: 1.45; overflow-wrap: anywhere; }
+        .log li + li { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+        .log b { flex: none; display: grid; width: 23px; height: 23px; place-items: center; border-radius: 50%; background: var(--leaf); color: var(--night); font-size: 0.8rem; }
+
+        /* ---- The end of the page ---- */
+        .finale { padding: 42px 36px; border: 1px solid rgba(255, 107, 53, 0.3); border-radius: 20px; text-align: center; background: radial-gradient(circle at top left, rgba(255, 107, 53, 0.16), transparent 60%), radial-gradient(circle at bottom right, rgba(255, 217, 61, 0.1), transparent 60%); }
+        .finale h2 { font-family: 'Outfit', sans-serif; font-size: 1.95rem; font-weight: 700; line-height: 1.25; color: #fff; }
+        .finale h2 span { display: block; color: var(--sun); }
+        .finale p { max-width: 620px; margin: 14px auto 0; color: #c9c7da; }
+        .finale strong { color: #fff; }
+
+        .footer { padding: 32px 40px 40px; border-top: 1px solid rgba(255, 255, 255, 0.1); text-align: center; color: var(--mist); font-size: 0.95rem; }
+        .footer p + p { margin-top: 8px; }
+
+        @keyframes say { from { opacity: 0; transform: translateY(6px); } }
+        @keyframes pop { from { transform: scale(0.4); opacity: 0; } }
+        @keyframes fade { from { opacity: 0; } }
+        @keyframes stamp { from { transform: translate(-50%, -50%) rotate(-9deg) scale(2); opacity: 0; } }
+        @keyframes nudge { 50% { transform: scale(1.06); box-shadow: 0 0 18px rgba(255, 217, 61, 0.45); } }
+        @keyframes hand {
+            0% { transform: translate(calc(var(--fx) - 12px), calc(var(--fy) + 14px)); opacity: 0; }
+            12%, 22% { transform: translate(calc(var(--fx) - 12px), var(--fy)); opacity: 1; }
+            68%, 78% { transform: translate(calc(var(--tx) - 12px), var(--ty)); opacity: 1; }
+            90%, 100% { transform: translate(calc(var(--tx) - 12px), calc(var(--ty) + 10px)); opacity: 0; }
+        }
+
+        @media (max-width: 760px) {
+            body { padding: 0; }
+            .page { border: 0; border-radius: 0; }
+            .header { padding: 40px 20px 30px; }
+            .header h1 { font-size: 2.05rem; }
+            .header p { font-size: 1.03rem; }
+            .content { padding: 32px 16px; }
+            /* As wide as the screen, so that the picture can be too */
+            .card { margin: 0 -16px; border-width: 1px 0; border-radius: 0; }
+            .bar { padding: 14px 16px 18px; }
+            .say { min-height: 4.9rem; }
+            .desk { padding: 26px 16px; }
+            .fields { grid-template-columns: 1fr; }
+            .panel { padding-right: 14px; }
+            .finale { padding: 32px 20px; }
+            .finale h2 { font-size: 1.55rem; }
+        }
+
+        @media (max-width: 480px) {
+            .say { min-height: 6.5rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html.awake { scroll-behavior: auto; }
+            *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="header">
+            <div class="header-badge">Skill-Wanderer Journey</div>
+            <h1><span>AI Made Building Cheap.</span> <span>Managing Is Another Story.</span></h1>
+            <p>Three things to play with: a robot that cooks any dinner in five minutes, five robots that build a road side by side, and a piece of paper with only three lines on it.</p>
+            <ul class="parts">
+                <li><a href="#dinner"><b>1</b>Dinner</a></li>
+                <li><a href="#road"><b>2</b>The road</a></li>
+                <li><a href="#paper"><b>3</b>Your own paper</a></li>
+            </ul>
+        </header>
+
+        <main class="content">
+            <noscript><style>.scene { display: none; }</style><p>This page needs JavaScript. Everything it plays with is also in <a href="/blog/ai-made-building-cheap-managing-is-another-story">the full blog article</a>.</p></noscript>
+
+            <section class="scene" id="dinner" aria-labelledby="dinner-title">
+                <h2 id="dinner-title"><span aria-hidden="true">&#129513;</span> Dinner in Five Minutes</h2>
+                <p>Your family has a wonderful new kitchen machine. Name any dish, and five minutes later it is on the table, perfectly cooked. You would expect dinner to be early from now on.</p>
+                <div class="card"></div>
+                <div class="chips"><a class="link-chip" href="/blog/ai-made-building-cheap-managing-is-another-story#dinner-in-five-minutes">Read this part of the post</a></div>
+            </section>
+
+            <section class="scene" id="road" aria-labelledby="road-title">
+                <h2 id="road-title"><span aria-hidden="true">&#129513;</span> Five Robots, One of You</h2>
+                <p>Your agents can work side by side, a little like the graphics chips they run on. But somebody has to walk the road they build, and there is only one of you. Try it both ways.</p>
+                <div class="card"></div>
+                <div class="chips">
+                    <a class="link-chip" href="/blog/ai-made-building-cheap-managing-is-another-story#a-team-of-three-with-twelve-members">A team of three with twelve members</a>
+                    <a class="link-chip" href="/blog/ai-made-building-cheap-managing-is-another-story#no-project-ends-the-way-it-started">No project ends the way it started</a>
+                </div>
+            </section>
+
+            <section class="scene" id="paper" aria-labelledby="paper-title">
+                <h2 id="paper-title"><span aria-hidden="true">&#129513;</span> Fold the Paper</h2>
+                <p>Now with your own work. Write three lines, fold the paper, take one step, and review it on the back before you look at the plan again. What you write stays in this browser and is not sent anywhere.</p>
+                <div class="card"></div>
+                <div class="chips"><a class="link-chip" href="/blog/ai-made-building-cheap-managing-is-another-story#one-step-at-a-time">Read this part of the post</a></div>
+            </section>
+
+            <div class="finale">
+                <h2>Hold on to the purpose,<span>and let the plan move.</span></h2>
+                <p>The robots will be faster next year, whichever ones you use. Knowing what to do next will still be your part of the work. <strong>So tell me: what does the last line on your paper say?</strong></p>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Brought to you by <a href="https://skill-wanderer.com" target="_blank" rel="noopener noreferrer">Skill-Wanderer</a></p>
+            <p><a href="/blog/ai-made-building-cheap-managing-is-another-story">&#8592; Read the full blog article</a></p>
+        </footer>
+    </div>
+
+    <script>
+    (() => {
+        'use strict'
+
+        // ==================================================================
+        // Drawing: h() describes an element, sync() makes the page match it
+        // ==================================================================
+        const SVG = 'http://www.w3.org/2000/svg'
+
+        /** Children that are null or false keep their place, so that the ones after them stay the same elements. */
+        const h = (tag, props, ...kids) => ({ tag, props: props || {}, kids: kids.flat(Infinity) })
+
+        function setProps(el, props) {
+            const had = el._props || {}
+            for (const name in had) {
+                if (name in props) continue
+                if (name.startsWith('on')) el[name] = null
+                else el.removeAttribute(name)
+            }
+            for (const name in props) {
+                const value = props[name]
+                if (name === 'key' || name === 'ref') continue
+                if (name.startsWith('on')) el[name] = value
+                else if (name === 'value') {
+                    if (el.value !== value) el.value = value
+                }
+                else if (had[name] !== value) {
+                    if (value === null || value === undefined || value === false) el.removeAttribute(name)
+                    else el.setAttribute(name, value === true ? '' : value)
+                }
+            }
+            el._props = props
+        }
+
+        function sync(el, list, inSvg = false) {
+            const had = el._kids
+            if (!had && !list.length) return
+            const ids = list.map((node, i) => {
+                if (node === null || node === undefined || typeof node === 'boolean') return null
+                if (typeof node !== 'object') return `#${i}`
+                return node.props.key !== undefined ? `=${node.props.key}` : `${i}${node.tag}`
+            })
+            if (had) {
+                const keep = new Set(ids)
+                for (const [id, child] of had) {
+                    if (keep.has(id)) continue
+                    child.remove()
+                    had.delete(id)
+                }
+            }
+            const now = new Map()
+            let at = el.firstChild
+            list.forEach((node, i) => {
+                if (ids[i] === null) return
+                let child = had && had.get(ids[i])
+                const fresh = !child
+                if (typeof node !== 'object') {
+                    child = child || document.createTextNode('')
+                    if (child.data !== String(node)) child.data = String(node)
+                }
+                else {
+                    const svg = inSvg || node.tag === 'svg'
+                    child = child || (svg ? document.createElementNS(SVG, node.tag) : document.createElement(node.tag))
+                    setProps(child, node.props)
+                    sync(child, node.kids, svg)
+                }
+                now.set(ids[i], child)
+                if (child === at) at = at.nextSibling
+                else el.insertBefore(child, at)
+                if (fresh && node.props && node.props.ref) node.props.ref(child)
+            })
+            el._kids = now
+        }
+
+        // ==================================================================
+        // The stage of the dojo's interactive lessons, without the framework
+        // ==================================================================
+        const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
+        const mix = (a, b, p) => a + (b - a) * p
+        const ease = {
+            linear: p => p,
+            inOut: p => (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2),
+            out: p => 1 - (1 - p) ** 3,
+        }
+        const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+        const word = n => WORDS[n] || String(n)
+        const capital = text => text[0].toUpperCase() + text.slice(1)
+
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+        const HAND = 'M14 3v10l3.2-1.69l.22-.03c.29 0 .55.12.74.32l.74.77l-4.9 4.2c-.26.27-.61.43-1 .43H6.5c-.77 0-1.5-.7-1.5-1.5v-4.36c0-.61.35-1.14.85-1.34l4.94-2.2L12 7.47V3a1 1 0 0 1 1-1a1 1 0 0 1 1 1M5 19h8v3H5z'
+        const QUESTION = 'M4 2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6.1l-3.7 3.71c-.2.19-.45.29-.7.29H9a1 1 0 0 1-1-1v-3H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2m8.19 3.5c-.89 0-1.6.18-2.14.54c-.55.36-.83.96-.78 1.65h1.97c0-.28.1-.49.26-.63c.2-.14.42-.21.69-.21c.31 0 .58.08.76.26c.18.17.27.39.27.69c0 .28-.08.53-.22.74c-.17.22-.38.4-.64.54c-.52.32-.86.6-1.07.84c-.19.24-.29.58-.29 1.08h2c0-.28.05-.5.14-.68c.09-.17.26-.32.52-.47c.46-.21.84-.49 1.13-.85c.29-.37.44-.76.44-1.2q0-1.05-.81-1.68c-.54-.41-1.29-.62-2.23-.62M11 12v2h2v-2z'
+
+        /** Below this width the stage uses its tall layout. */
+        const NARROW = 620
+        const GRAVITY = 2400
+
+        class Stage {
+            constructor(card, wide, tall, scene) {
+                Object.assign(this, { wide, tall, width: 0, clock: 0, held: null, dragging: false, over: null, touched: false, busy: false })
+                this.tasks = []
+                this.script = 0
+                this.sparks = []
+                this.sparkId = 0
+                /** The moving part of every token. */
+                this.bodies = new Map()
+                this.zones = []
+                this.grab = null
+                this.pass = 0
+
+                const add = (name, parent = card) => {
+                    const el = parent.appendChild(document.createElement('div'))
+                    if (name) el.className = name
+                    return el
+                }
+                // An empty line across the space there is. Measuring the frame would answer to its own changes.
+                const ruler = add('')
+                this.frame = add('stage')
+                this.frame.tabIndex = -1
+                this.frame.setAttribute('role', 'group')
+                this.frame.setAttribute('aria-labelledby', card.closest('section').getAttribute('aria-labelledby'))
+                this.world = add('world', this.frame)
+                this.bar = add('bar')
+                this.scene = scene(this)
+
+                this.frame.addEventListener('keydown', (event) => {
+                    if (event.key === 'Escape' && this.held) this.cancelHold()
+                })
+                let narrow
+                new ResizeObserver(([entry]) => {
+                    this.width = entry.contentRect.width
+                    // The two layouts are different pictures, so turning a phone starts the scene again.
+                    if (narrow !== this.narrow) {
+                        narrow = this.narrow
+                        this.restart()
+                    }
+                    this.paint()
+                }).observe(ruler)
+                new IntersectionObserver(([entry]) => {
+                    this.visible = entry.isIntersecting
+                    this.loop()
+                }).observe(this.frame)
+            }
+
+            get narrow() { return this.width < NARROW }
+            get W() { return (this.narrow ? this.tall : this.wide)[0] }
+            get H() { return (this.narrow ? this.tall : this.wide)[1] }
+            get scale() { return Math.min(this.width / this.W, 1.25) }
+            get calm() { return reduced.matches }
+            /** The clock for things that move by themselves. */
+            get time() { return this.calm ? 1 : this.clock }
+
+            // ---- The clock. It only runs while the stage is on screen.
+            loop() {
+                if (!this.visible || this.running) return
+                this.running = true
+                let last = performance.now()
+                const step = (now) => {
+                    if (!this.visible) {
+                        this.running = false
+                        return
+                    }
+                    const dt = Math.min(now - last, 50) / 1000
+                    last = now
+                    if (dt > 0) this.advance(dt)
+                    this.paint()
+                    requestAnimationFrame(step)
+                }
+                requestAnimationFrame(step)
+            }
+
+            advance(dt) {
+                this.clock += dt
+                for (const task of [...this.tasks]) {
+                    if (!this.tasks.includes(task)) continue
+                    task.left -= dt * 1000
+                    task.step(1 - Math.max(task.left, 0) / task.total)
+                    if (task.left <= 0) {
+                        this.tasks = this.tasks.filter(other => other !== task)
+                        task.done()
+                    }
+                }
+                if (this.scene.tick) this.scene.tick(dt)
+                for (const body of this.bodies.values()) {
+                    if (this.grab && this.grab.moved && this.grab.body === body && this.scrollAt(this.grab.at.clientY, dt)) this.reach()
+                    this.move(body, dt)
+                    this.place(body)
+                }
+                this.sparks = this.sparks.filter(spark => spark.age < spark.life)
+                for (const spark of this.sparks) {
+                    spark.x += spark.vx * dt
+                    spark.y += spark.vy * dt
+                    spark.vy += spark.gravity * dt
+                    spark.turn += spark.spin * dt
+                    spark.age += dt
+                }
+            }
+
+            move(body, dt) {
+                const to = body.hand || body.o
+                if (this.calm) return Object.assign(body, { x: to.x, y: to.y, vx: 0, vy: 0, tilt: 0 })
+                if (body.hand) {
+                    const pull = 1 - Math.exp(-45 * dt)
+                    const dx = (to.x - body.x) * pull
+                    const dy = (to.y - body.y) * pull
+                    body.x += dx
+                    body.y += dy
+                    body.vx = clamp(dx / dt, -1200, 1200)
+                    body.vy = clamp(dy / dt, -1200, 1200)
+                }
+                else {
+                    const falling = body.o.falls && body.y <= to.y + 0.5
+                    const steps = Math.ceil(dt / 0.006)
+                    const t = dt / steps
+                    for (let i = 0; i < steps; i++) {
+                        body.vx += ((to.x - body.x) * 170 - body.vx * 20) * t
+                        body.x += body.vx * t
+                        body.vy += falling ? GRAVITY * t : ((to.y - body.y) * 170 - body.vy * 20) * t
+                        body.y += body.vy * t
+                        if (falling && body.y > to.y) {
+                            body.y = to.y
+                            body.vy = body.vy > 160 ? body.vy * -0.36 : 0
+                        }
+                    }
+                }
+                body.tilt += (clamp(body.vx * 0.012, -12, 12) - body.tilt) * (1 - Math.exp(-12 * dt))
+            }
+
+            place(body) {
+                const transform = `translate3d(${body.x.toFixed(2)}px, ${body.y.toFixed(2)}px, 0) translate(-50%, -50%) rotate(${body.tilt.toFixed(2)}deg)`
+                if (!body.el || transform === body.drawn) return
+                body.drawn = transform
+                body.el.style.transform = transform
+            }
+
+            // ---- One script at a time. Starting a new one drops the old one where it is.
+            tween(ms, step, curve = ease.inOut) {
+                return new Promise((done) => {
+                    if (this.calm) {
+                        step(1)
+                        done()
+                    }
+                    else this.tasks.push({ left: ms, total: ms, step: p => step(curve(p)), done })
+                })
+            }
+
+            wait(ms) {
+                return new Promise(done => this.tasks.push({ left: ms, total: ms, step: () => {}, done }))
+            }
+
+            async play(run) {
+                this.tasks = []
+                const mine = ++this.script
+                this.busy = true
+                await run()
+                if (mine === this.script) this.busy = false
+            }
+
+            restart() {
+                this.tasks = []
+                this.script++
+                this.busy = false
+                this.putDown()
+                this.scene.start()
+            }
+
+            // ---- Sparks: confetti, splashes, steam
+            burst(x, y, { n = 18, colors = ['var(--orange)', 'var(--sun)', 'var(--cream)'], speed = 190, up = 140, gravity = 620, size = 7, life = 1.1, wide = 0 } = {}) {
+                if (this.calm) return
+                for (let i = 0; i < n; i++) {
+                    const angle = Math.random() * Math.PI * 2
+                    const force = speed * (0.35 + Math.random() * 0.65)
+                    this.sparks.push({
+                        id: ++this.sparkId, x: x + (Math.random() - 0.5) * wide, y,
+                        vx: Math.cos(angle) * force, vy: Math.sin(angle) * force - up,
+                        turn: Math.random() * 360, spin: (Math.random() - 0.5) * 720,
+                        size: size * (0.5 + Math.random() * 0.7), color: colors[i % colors.length],
+                        gravity, age: 0, life: life * (0.6 + Math.random() * 0.4),
+                    })
+                }
+                this.sparks = this.sparks.slice(-90)
+            }
+
+            // ---- Holding and dropping. Drag a token, or tap it (or press Enter on it) and then the place where it goes.
+            toStage(event) {
+                const box = this.world.getBoundingClientRect()
+                return { x: (event.clientX - box.left) / this.scale, y: (event.clientY - box.top) / this.scale }
+            }
+
+            /** Scrolls the page when something is dragged to the edge of the window and the stage goes on there. */
+            scrollAt(y, dt) {
+                const box = this.frame.getBoundingClientRect()
+                const above = 60 - y
+                const below = y - innerHeight + 60
+                const by = above > 0 && box.top < 0 ? -above : below > 0 && box.bottom > innerHeight ? below : 0
+                if (by) scrollBy({ top: by * 9 * dt, behavior: 'instant' })
+                return by !== 0
+            }
+
+            zoneAt(at, slack = 14) {
+                const off = zone => Math.hypot(at.x - zone.x - zone.w / 2, at.y - zone.y - zone.h / 2)
+                const hit = this.zones
+                    .filter(zone => at.x > zone.x - slack && at.x < zone.x + zone.w + slack && at.y > zone.y - slack && at.y < zone.y + zone.h + slack)
+                    .sort((a, b) => off(a) - off(b))[0]
+                return hit ? hit.id : null
+            }
+
+            pickUp(id, byPointer) {
+                Object.assign(this, { held: id, dragging: byPointer, over: null, touched: true })
+                this.paint()
+            }
+
+            putDown() {
+                Object.assign(this, { held: null, dragging: false, over: null })
+            }
+
+            drop(zone) {
+                const id = this.held
+                this.putDown()
+                if (id && zone) this.scene.drop(id, zone)
+                this.paint()
+            }
+
+            down(body, event) {
+                if (event.button !== 0 || body.o.disabled) return
+                this.justDragged = false
+                body.el.setPointerCapture(event.pointerId)
+                const at = this.toStage(event)
+                this.grab = { body, x: event.clientX, y: event.clientY, dx: body.x - at.x, dy: body.y - at.y, at: { clientX: event.clientX, clientY: event.clientY }, moved: false }
+            }
+
+            drag(event) {
+                const grab = this.grab
+                if (!grab) return
+                if (!grab.moved) {
+                    if (Math.hypot(event.clientX - grab.x, event.clientY - grab.y) < 5) return
+                    grab.moved = true
+                    this.pickUp(grab.body.id, true)
+                }
+                grab.at = { clientX: event.clientX, clientY: event.clientY }
+                this.reach()
+            }
+
+            /** Put the hand where the pointer is. */
+            reach() {
+                const { body, at, dx, dy } = this.grab
+                const point = this.toStage(at)
+                body.hand = { x: point.x + dx, y: point.y + dy }
+                this.over = this.zoneAt(point)
+            }
+
+            up(event) {
+                const grab = this.grab
+                this.grab = null
+                if (!grab || !grab.moved) return
+                this.justDragged = true
+                grab.body.hand = null
+                this.drop(this.zoneAt(this.toStage(event)))
+            }
+
+            /** The browser took the pointer away in the middle of a drag. */
+            lose() {
+                if (!this.grab) return
+                this.grab.body.hand = null
+                this.grab = null
+                if (this.dragging) this.putDown()
+            }
+
+            tap(body, event) {
+                // The click that ends a drag is not a tap. A key press is.
+                const dragged = this.justDragged && event.detail !== 0
+                this.justDragged = false
+                if (dragged) return
+                if (this.held === body.id) return this.putDown()
+                this.pickUp(body.id, false)
+                // Picked up with a key: go straight to the first place it can be put.
+                const first = this.world.querySelector('.zone:enabled')
+                if (event.detail === 0 && first) first.focus({ preventScroll: true })
+            }
+
+            choose(zone, event) {
+                const body = this.bodies.get(this.held)
+                this.drop(zone.id)
+                if (event.detail !== 0) return
+                const next = body && body.el && body.el.matches(':enabled') ? body.el : this.world.querySelector('.token:enabled')
+                ;(next || this.frame).focus({ preventScroll: true })
+            }
+
+            cancelHold() {
+                const body = this.bodies.get(this.held)
+                this.putDown()
+                this.paint()
+                if (body && body.el) body.el.focus({ preventScroll: true })
+            }
+
+            /** Something that can be dragged. It moves to (x, y) whenever that changes. */
+            token(id, o, ...content) {
+                let body = this.bodies.get(id)
+                if (!body) {
+                    const from = o.from || o
+                    body = { id, x: from.x, y: from.y, vx: 0, vy: 0, tilt: 0, hand: null, el: null, drawn: '' }
+                    this.bodies.set(id, body)
+                }
+                body.o = o
+                body.pass = this.pass
+                const held = this.held === id
+                return h('button', {
+                    'key': id,
+                    'type': 'button',
+                    'class': held ? 'token held' : 'token',
+                    'disabled': Boolean(o.disabled),
+                    'aria-label': o.label,
+                    'aria-pressed': String(held && !this.dragging),
+                    'ref': (el) => {
+                        body.el = el
+                        this.place(body)
+                    },
+                    'onpointerdown': event => this.down(body, event),
+                    'onpointermove': event => this.drag(event),
+                    'onpointerup': event => this.up(event),
+                    'onpointercancel': () => this.lose(),
+                    'onlostpointercapture': () => this.lose(),
+                    'onclick': event => this.tap(body, event),
+                }, h('span', { class: 'token-body' }, content))
+            }
+
+            /** On a small screen the buttons sit far below the top of the picture. Go back up, so that what they start can be seen. */
+            reveal() {
+                const { top } = this.frame.getBoundingClientRect()
+                if (top < 0) scrollBy({ top: top - 12, behavior: this.calm ? 'instant' : 'smooth' })
+            }
+
+            paint() {
+                if (!this.width) return
+                this.pass++
+                const { W, H, scale } = this
+                const view = this.scene.view()
+                this.zones = view.zones || []
+                const choosing = Boolean(this.held) && !this.dragging
+
+                this.frame.classList.toggle('choosing', choosing)
+                this.frame.style.width = `${W * scale}px`
+                this.frame.style.height = `${H * scale}px`
+                this.world.style.width = `${W}px`
+                this.world.style.height = `${H}px`
+                this.world.style.transform = `scale(${scale})`
+
+                sync(this.world, [
+                    h('svg', { 'key': 'back', 'class': 'layer', 'viewBox': `0 0 ${W} ${H}`, 'aria-hidden': 'true' }, view.back),
+                    h('div', { key: 'zones', class: 'group' }, this.zones.map(zone => h('button', {
+                        'key': zone.id,
+                        'type': 'button',
+                        'class': `zone${this.held ? ' open' : ''}${this.over === zone.id ? ' over' : ''}`,
+                        'style': `left:${zone.x}px;top:${zone.y}px;width:${zone.w}px;height:${zone.h}px`,
+                        'disabled': !choosing,
+                        'aria-hidden': choosing ? null : 'true',
+                        'aria-label': zone.label,
+                        'onclick': event => this.choose(zone, event),
+                    }))),
+                    h('div', { key: 'tokens', class: 'group' }, view.tokens),
+                    h('div', { key: 'over', class: 'group' }, view.over),
+                    h('svg', { 'key': 'front', 'class': 'layer front', 'viewBox': `0 0 ${W} ${H}`, 'aria-hidden': 'true' },
+                        h('g', null, view.front),
+                        h('g', null, this.sparks.map(spark => h('rect', {
+                            key: spark.id, x: -spark.size / 2, y: -spark.size / 2, width: spark.size, height: spark.size, rx: spark.size / 5, fill: spark.color,
+                            transform: `translate(${spark.x.toFixed(1)} ${spark.y.toFixed(1)}) rotate(${spark.turn.toFixed(0)}) scale(${clamp((spark.life - spark.age) * 3, 0, 1).toFixed(2)})`,
+                        })))),
+                    view.hint && !this.touched && h('svg', {
+                        'key': 'hand', 'class': 'hand', 'viewBox': '0 0 24 24', 'aria-hidden': 'true',
+                        'style': `--fx:${view.hint[0].x}px;--fy:${view.hint[0].y}px;--tx:${view.hint[1].x}px;--ty:${view.hint[1].y}px`,
+                    }, h('path', { fill: 'currentColor', d: HAND })),
+                ])
+                for (const [id, body] of this.bodies) {
+                    if (body.pass === this.pass) continue
+                    this.bodies.delete(id)
+                    if (this.held === id) this.putDown()
+                }
+                paintBar(this.bar, this.frame, view.say, view.actions, () => this.reveal(), () => this.paint())
+            }
+        }
+
+        function goTo(id) {
+            const section = document.getElementById(id)
+            section.scrollIntoView()
+            section.querySelector('[tabindex="-1"]').focus({ preventScroll: true })
+        }
+
+        /** What just happened, and the buttons under it. Buttons that are not ready yet keep the focus, but do nothing. */
+        function paintBar(bar, frame, say, actions, reveal, repaint) {
+            const focused = bar.contains(document.activeElement)
+            sync(bar, [
+                h('p', { class: 'say', role: 'status' }, h('span', { key: say, class: 'say-text' }, say)),
+                h('div', { class: 'actions' }, actions.filter(Boolean).map(({ text, main, off, run, next }) => h('button', {
+                    'key': text,
+                    'type': 'button',
+                    'class': main ? 'btn btn-primary' : 'btn btn-outline',
+                    'aria-disabled': off ? 'true' : null,
+                    'onclick': (event) => {
+                        if (next) return goTo(next)
+                        if (off) return
+                        run(event)
+                        reveal()
+                        repaint()
+                    },
+                }, text))),
+            ])
+            // The button that had the focus is gone: go on with the next one, or with the picture.
+            if (focused && !bar.contains(document.activeElement)) (bar.querySelector('.btn-primary') || frame).focus({ preventScroll: true })
+        }
+
+        // ==================================================================
+        // The cast
+        // ==================================================================
+        const POSES = {
+            stand: { left: [10, -6], right: [-10, 6] },
+            cheer: { left: [150, 15], right: [-150, -15] },
+            reach: { left: [-50, -25], right: [-80, -10] },
+            shrug: { left: [28, 95], right: [-28, -95] },
+            slump: { left: [2, -4], right: [-2, 4], head: 9 },
+            hold: { left: [-18, -78], right: [18, 78] },
+        }
+        const MOUTHS = {
+            happy: 'M-4 -103q4 4.5 8 0',
+            sad: 'M-4 -100.5q4 -4 8 0',
+            calm: 'M-3 -101.5h6',
+            oh: 'M-2 -102a2 2.4 0 1 0 4 0a2 2.4 0 1 0 -4 0',
+        }
+        const SHORT_HAIR = 'M-13 -105.5q-2.5 -15.5 11 -16.5q4 -3 9 .5q7.5 2 6.5 15.5q-2 -5 -4.5 -7.5q-9 2.5 -16 -1q-3.5 3 -6 9z'
+        const LOOKS = {
+            you: { shirt: 'var(--orange)', legs: 'var(--cream)', hair: '#3a2436', shoe: 'var(--ember)', cut: SHORT_HAIR },
+            gran: { shirt: '#9d7fc4', legs: 'var(--slate)', hair: '#dcd8ea', shoe: 'var(--night)', cut: 'M-13 -104q-2 -17 13 -17q15 0 13 17q-1.5 -7 -5 -10.5q-8 3 -16 0q-3.5 3.5 -5 10.5zM-6 -124a6 6 0 1 0 12 0a6 6 0 1 0 -12 0', glasses: true },
+            linh: { shirt: 'var(--sun)', legs: '#7f93cf', hair: '#3a2436', shoe: 'var(--cream)', cut: 'M-13.500 -92q-4 -30 13.500 -30q17.500 0 13.500 30l-3.500 0q2 -14 -2 -21q-9 3 -16 -1q-4 6 -2 22z' },
+            minh: { shirt: 'var(--leaf)', legs: 'var(--cream)', hair: '#2b2338', shoe: 'var(--orange)', cut: SHORT_HAIR },
+            dad: { shirt: '#7f93cf', legs: 'var(--cream)', hair: '#2b2338', shoe: 'var(--slate)', cut: 'M-13 -106q-1 -15 13 -15q14 0 13 15q-2 -6 -5 -8q-8 2 -16 0q-3 2 -5 8z' },
+        }
+        const turned = degrees => `transform:rotate(${degrees.toFixed(1)}deg)`
+
+        /** Somebody from the lesson artwork. Their feet are at (x, y). `walked` is how far they have gone: the legs move while it changes. */
+        function person({ key, x, y, size = 1, flip = false, look = 'you', pose = 'stand', mood = 'happy', walked = null, lean = 0 }) {
+            const colors = LOOKS[look]
+            let limbs = { ...POSES[pose], legs: [[3, 0], [-3, 0]], lift: 0 }
+            if (walked !== null) {
+                const step = walked / (20 * size)
+                const swing = Math.sin(step) * 27
+                const knee = phase => Math.max(0, Math.sin(step + phase)) * 34
+                limbs = { left: [-swing * 0.9, -14], right: [swing * 0.9, -14], legs: [[swing, knee(-1.2)], [-swing, knee(1.9)]], lift: Math.abs(Math.cos(step)) * 2 }
+            }
+            const arm = side => h('g', { transform: `translate(${side === 'left' ? -13.5 : 13.5} -86)` },
+                h('g', { 'class': 'limb', 'style': turned(limbs[side][0]), 'fill': 'none', 'stroke': colors.shirt, 'stroke-width': 8.5, 'stroke-linecap': 'round' },
+                    h('path', { d: 'M0 0v18' }),
+                    h('g', { transform: 'translate(0 18)' }, h('g', { class: 'limb', style: turned(limbs[side][1]) },
+                        h('path', { d: 'M0 0v13' }),
+                        h('circle', { cy: 18.5, r: 4.6, fill: 'var(--skin)', stroke: 'none' })))))
+            return h('g', { key, class: walked === null ? null : 'walking', transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${lean.toFixed(1)}) scale(${flip ? -size : size} ${size})` },
+                h('ellipse', { cy: 1, rx: 19, ry: 3.5, fill: '#000', opacity: 0.28 }),
+                h('g', { transform: `translate(0 ${-limbs.lift})` },
+                    h('g', null, limbs.legs.map((leg, i) => h('g', { transform: `translate(${i ? 6.5 : -6.5} -50)` },
+                        h('g', { 'class': 'limb', 'style': turned(leg[0]), 'fill': 'none', 'stroke': colors.legs, 'stroke-width': 10.5, 'stroke-linecap': 'round' },
+                            h('path', { d: 'M0 0v22' }),
+                            h('g', { transform: 'translate(0 22)' }, h('g', { class: 'limb', style: turned(leg[1]) },
+                                h('path', { d: 'M0 0v20' }),
+                                h('path', { d: 'M-5.5 27.5q0 -6.5 6 -6.5q7.5 0 8.5 6.5z', fill: colors.shoe, stroke: 'none' }))))))),
+                    h('path', { d: 'M-15.5 -82q0 -11 11 -11h9q11 0 11 11v35h-31z', fill: colors.shirt }),
+                    h('path', { d: 'M-4 -98h8v7q-4 3.5 -8 0z', fill: 'var(--skin)' }),
+                    h('g', { class: 'limb', style: `${turned(limbs.head || 0)};transform-origin:0 -92px` },
+                        h('circle', { cy: -107, r: 12.5, fill: 'var(--skin)' }),
+                        h('path', { d: colors.cut, fill: colors.hair }),
+                        h('g', { fill: 'var(--night)' }, h('circle', { cx: -4.3, cy: -107.5, r: 1.5 }), h('circle', { cx: 4.3, cy: -107.5, r: 1.5 })),
+                        h('path', { 'd': MOUTHS[mood], 'fill': 'none', 'stroke': 'var(--night)', 'stroke-width': 1.6, 'stroke-linecap': 'round' }),
+                        colors.glasses && h('g', { 'fill': 'none', 'stroke': 'var(--night)', 'stroke-width': 1.1 }, h('circle', { cx: -4.5, cy: -107.5, r: 3.7 }), h('circle', { cx: 4.5, cy: -107.5, r: 3.7 }), h('path', { d: 'M-.8 -107.5h1.6' }))),
+                    arm('left'), arm('right')))
+        }
+
+        const EYES = {
+            open: 'M-11 -74a3.4 3.4 0 1 0 6.800 0a3.400 3.400 0 1 0 -6.800 0M4.200 -74a3.400 3.400 0 1 0 6.800 0a3.400 3.400 0 1 0 -6.800 0',
+            happy: 'M-12 -72q4.200 -7 8.400 0M3.600 -72q4.200 -7 8.400 0',
+            busy: 'M-12 -78l7 4l-7 4M12 -78l-7 4l7 4',
+            sleep: 'M-12 -73h8M4 -73h8',
+        }
+
+        /** A friendly robot, standing at (x, y), or hanging in the air above it. */
+        function robot({ key, x, y, size = 1, eyes = 'open', hat = false, fly = false, arm = -20, clock = 0, tool = null }) {
+            const limb = (side, degrees, ...held) => h('g', { transform: `translate(${side * 20} -46)` },
+                h('g', { style: turned(degrees) },
+                    h('path', { 'd': 'M0 0v20', 'stroke': 'var(--mist)', 'stroke-width': 6.5, 'stroke-linecap': 'round' }),
+                    h('circle', { cy: 23, r: 5, fill: 'var(--orange)' }), held))
+            return h('g', { key, transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${size})` },
+                fly
+                    ? h('g', null,
+                        h('path', { 'd': 'M0 -92v-12', 'stroke': 'var(--mist)', 'stroke-width': 4 }),
+                        h('ellipse', { cy: -105, rx: 7 + 24 * Math.abs(Math.sin(clock * 21 + x)), ry: 3.6, fill: 'var(--cream)', opacity: 0.85 }))
+                    : h('g', null,
+                        h('ellipse', { cy: 1, rx: 25, ry: 4, fill: '#000', opacity: 0.28 }),
+                        h('path', { 'd': 'M-10 -14v11M10 -14v11', 'stroke': 'var(--mist)', 'stroke-width': 9, 'stroke-linecap': 'round' }),
+                        h('path', { d: 'M0 -92v-9', stroke: hat ? 'none' : 'var(--mist)', 'stroke-width': 3.5 }),
+                        h('circle', { cy: -104, r: 4.5, fill: hat ? 'none' : 'var(--orange)' })),
+                h('rect', { x: -19, y: -53, width: 38, height: 41, rx: 11, fill: 'var(--cream)' }),
+                h('rect', { x: -9, y: -43, width: 18, height: 12, rx: 4, fill: 'var(--orange)' }),
+                h('rect', { x: -25, y: -93, width: 50, height: 38, rx: 14, fill: 'var(--cream)' }),
+                h('rect', { x: -18.5, y: -87, width: 37, height: 26, rx: 10, fill: 'var(--night)' }),
+                h('path', { 'd': EYES[eyes], 'fill': eyes === 'open' ? 'var(--sun)' : 'none', 'stroke': 'var(--sun)', 'stroke-width': eyes === 'open' ? 0 : 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
+                hat && h('path', { d: 'M-17 -91v-10q-11 -3 -7 -13q4 -8 13 -5q3 -8 11 -8t11 8q9 -3 13 5q4 10 -7 13v10z', fill: '#fff', stroke: 'var(--mist)', 'stroke-width': 1.2 }),
+                limb(-1, 14),
+                limb(1, arm, tool === 'hammer' && h('g', { transform: 'translate(0 25) rotate(90)' }, h('path', { 'd': 'M-3 0h22', 'stroke': '#c98f5a', 'stroke-width': 4, 'stroke-linecap': 'round' }), h('rect', { x: 15, y: -9, width: 9, height: 18, rx: 2, fill: 'var(--mist)' }))))
+        }
+
+        /** A sheet of information next to somebody. */
+        function note(key, x, y, text, tail = 0) {
+            const w = text.length * 6.7 + 20
+            return h('g', { key, class: 'fade', transform: `translate(${x} ${y})` },
+                h('path', { d: `M${tail - 6} 11l6 10l6 -10z`, fill: 'var(--cream)' }),
+                h('rect', { x: -w / 2, y: -13, width: w, height: 26, rx: 9, fill: 'var(--cream)' }),
+                h('text', { 'y': 4.500, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, 'fill': 'var(--night)' }, text))
+        }
+
+        // ==================================================================
+        // 1. Dinner in Five Minutes
+        // ==================================================================
+        /** Who cannot eat it, or why it cannot be cooked. The first one on the list is the one who says so at the table. */
+        const DISHES = [
+            { id: 'bunbo', name: 'Spicy beef noodle soup', fails: { gran: 'Too spicy', linh: 'Noodles again', dad: 'No beef left' }, say: 'Perfectly cooked, beautifully served and much too spicy. You find out when Grandmother picks up her spoon.' },
+            { id: 'pho', name: 'Chicken noodle soup', fails: { linh: 'Noodles again', dad: 'No chicken left' }, say: 'A perfect bowl of noodles, and the second one today for Linh, who had noodles for lunch.' },
+            { id: 'fish', name: 'Braised fish', fails: { dad: 'No fish left', minh: 'No egg, no noodles' }, say: 'There was no fish in the fridge, and the robot never mentioned it. This is tofu in the shape of a fish.' },
+            { id: 'tofu', name: 'Chilli tofu', fails: { gran: 'Too spicy', minh: 'No egg, no noodles' }, say: 'It looks wonderful. Then Grandmother tastes it and reaches for the water, because she cannot eat anything spicy.' },
+            { id: 'egg', name: 'Omelette and tomato soup', fails: {} },
+        ]
+        const FAMILY = [
+            { id: 'linh', name: 'Linh', learned: 'Noodles at lunch', say: 'Linh had noodles for lunch. Anything else is fine, she says.' },
+            { id: 'gran', name: 'Grandmother', learned: 'Nothing spicy', say: 'Grandmother cannot eat anything spicy. She would have said so earlier, but nobody asked her.' },
+            { id: 'minh', name: 'Minh', learned: 'Noodles, or egg', say: 'Minh wants noodles. If that is impossible, an egg will do.' },
+            { id: 'dad', name: 'your father, at the fridge', learned: 'Eggs, tofu, tomatoes', say: 'Your father opens the fridge. Eggs, tofu, tomatoes and some greens. No meat, and no fish.' },
+        ]
+
+        function dishArt(id) {
+            const line = (d, stroke, width) => h('path', { d, 'fill': 'none', stroke, 'stroke-width': width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })
+            const dot = (cx, cy, r, fill) => h('circle', { cx, cy, r, fill })
+            const bowl = (side, shade, soup, ...inside) => h('g', null,
+                h('path', { d: 'M-31 -5q2 27 20 29h22q18 -2 20 -29z', fill: side }), h('path', { d: 'M-13 24h26l-2 5h-22z', fill: shade }),
+                h('ellipse', { cy: -5, rx: 31, ry: 9.500, fill: shade }), h('ellipse', { cy: -5, rx: 27.500, ry: 7.500, fill: soup }), inside)
+            const plate = (...on) => h('g', null, h('ellipse', { cy: 17, rx: 38, ry: 9.500, fill: '#8d9ccb' }), h('ellipse', { cy: 14.500, rx: 38, ry: 9.500, fill: '#dfe5f6' }), h('ellipse', { cy: 14.500, rx: 27, ry: 6, fill: '#c3cdea' }), on)
+            const noodles = 'M-20 -5q5 -5 10 0t10 0t10 0t10 0M-15 -1.500q5 -4 10 0t10 0t10 0'
+            if (id === 'bunbo') return bowl('#c9491c', '#9f3510', '#e0451c', line(noodles, '#fbe9c4', 2.600), dot(-10, -7, 3, '#ffd2a8'), dot(9, -3, 3, '#ffd2a8'), line('M2 -9l5 -2M-4 -2l-5 1', '#8c1408', 3), line('M15 -7l4 1M-18 -6l3 -2', '#4fa35e', 2.400))
+            if (id === 'pho') return bowl('#7f93cf', '#5f73b3', '#f0c06a', line(noodles, '#fff6dd', 2.600), h('path', { d: 'M-12 -10q6 -3 11 0q-3 4 -11 0zM2 -4q7 -3 12 0q-4 5 -12 0z', fill: '#fff0d2', stroke: '#d9a45a', 'stroke-width': 0.8 }), line('M13 -9l4 -1M-19 -4l4 2M-2 0l4 1', '#4fa35e', 2.400))
+            if (id === 'fish') return plate(h('path', { d: 'M-27 4q14 -14 36 -8q8 2 12 7l9 -7q-3 9 0 17l-9 -6q-6 7 -17 8q-20 1 -31 -11z', fill: '#c07a3f' }), h('path', { d: 'M-27 4q14 -14 36 -8q-12 6 -14 17q-13 0 -22 -9z', fill: '#d99653' }), dot(-18, 3, 1.800, '#2b1a10'), line('M-6 0l4 8M2 -1l4 8', '#8f5526', 1.800), line('M-10 -11l5 2M10 -9l5 3', '#4fa35e', 2.400))
+            if (id === 'tofu') return plate([[-17, 6], [-3, 9], [11, 6], [-10, -4], [4, -4]].map(([x, y]) => h('path', { d: `M${x} ${y}h12v-10h-12zM${x} ${y - 10}l3 -3h12l-3 3zM${x + 12} ${y}l3 -3v-10l-3 3z`, 'fill': '#fff3cf', 'stroke': '#d9b978', 'stroke-width': 0.8, 'stroke-linejoin': 'round' })), h('path', { d: 'M-20 -3q8 -6 14 -2q8 -9 17 -4q9 0 13 6q-6 5 -11 2q-8 6 -15 2q-9 5 -18 -4z', fill: '#d8341b' }), line('M-4 -14q5 -3 9 1M10 -11q4 0 6 3', '#8c1408', 3))
+            return h('g', null,
+                h('g', { transform: 'translate(-9 0)' }, plate(h('path', { d: 'M-25 10q3 -20 25 -20t25 20q-25 7 -50 0z', fill: '#ffd24a' }), h('path', { d: 'M-25 10q25 7 50 0q-1 -4 -3 -7q-22 7 -44 0q-2 3 -3 7z', fill: '#f0ae2b' }), line('M-10 -4l4 -2M4 -6l4 2M12 0l3 1', '#4fa35e', 2.400))),
+                h('g', { transform: 'translate(27 6) scale(.52)' }, bowl('#7f93cf', '#5f73b3', '#e8693c', dot(-9, -6, 5, '#d8341b'), dot(7, -4, 5, '#d8341b'), line('M-1 -8l4 1', '#4fa35e', 3))))
+        }
+
+        function dinner(stage) {
+            const START = 'It is six o\'clock and everybody is hungry. Drag a dish to the robot. It needs five minutes, whatever you choose.'
+            let s
+            const start = () => (s = { say: START, known: {}, minutes: 0, parts: [], cooked: 0, wasted: [], asked: 0, cooking: false, talking: false, plate: null, upset: null, asking: null, done: false })
+
+            const layout = () => stage.narrow
+                ? {
+                    strip: { x: 20, y: 40, w: 320 }, floor: 262, feet: 276, chef: [36, 0.72], clock: [36, 112, 18], table: [102, 262, 228], plate: [182, 215, 0.72], pile: [79, 264],
+                    linh: [128, 0.64, 108, 158], gran: [182, 0.74, 182, 124], minh: [236, 0.64, 254, 158], dad: [290, 0.78, 282, 91], fridge: [308, 156, 50, 120],
+                    card: [108, 92], art: 0.86, spot: i => ({ x: 62 + (i % 3) * 118, y: 340 + Math.floor(i / 3) * 102 }), closing: 346, font: 20,
+                }
+                : {
+                    strip: { x: 28, y: 42, w: 704 }, floor: 288, feet: 306, chef: [112, 1.04], clock: [214, 138, 25], table: [306, 578, 250], plate: [442, 236, 1], pile: [232, 288],
+                    linh: [346, 0.82, 336, 164], gran: [442, 0.98, 442, 126], minh: [538, 0.82, 548, 164], dad: [630, 1.02, 644, 108], fridge: [660, 128, 76, 178],
+                    card: [112, 98], art: 1, spot: i => ({ x: 67 + i * 116 + (i === 5 ? 28 : 0), y: 404 }), closing: 352, font: 27,
+                }
+
+            const ruledOut = dish => Object.keys(dish.fails).find(who => s.known[who])
+            const time = minutes => `${18 + Math.floor(minutes / 60)}:${String(Math.round(minutes) % 60).padStart(2, '0')}`
+
+            /** Lets the clock run, and colours in the time that went by. */
+            async function spend(kind, minutes, ms) {
+                const part = { kind, from: s.minutes, to: s.minutes }
+                const last = s.parts[s.parts.length - 1]
+                if (last && last.kind === kind) part.from = last.from
+                if (last && last.kind === kind) s.parts.pop()
+                s.parts.push(part)
+                const from = s.minutes
+                await stage.tween(ms, p => (part.to = s.minutes = from + minutes * p), ease.linear)
+            }
+            const total = kind => Math.round(s.parts.filter(part => part.kind === kind).reduce((sum, part) => sum + part.to - part.from, 0))
+
+            async function carry(to, ms) {
+                const from = { ...s.plate }
+                await stage.tween(ms, (p) => {
+                    s.plate.x = mix(from.x, to.x, p)
+                    s.plate.y = mix(from.y, to.y, p) - Math.sin(p * Math.PI) * 46
+                    s.plate.size = mix(from.size, to.size, p)
+                })
+            }
+
+            function cook(dish) {
+                stage.play(async () => {
+                    const l = layout()
+                    s.cooked++
+                    s.cooking = true
+                    s.say = `One ${dish.name.toLowerCase()}, coming up.`
+                    await spend('cook', 5, 1300)
+                    s.cooking = false
+                    stage.burst(l.chef[0], l.feet - 60 * l.chef[1], { n: 12, colors: ['var(--mist)', 'var(--cream)'], speed: 60, up: 120, gravity: -120, size: 9 })
+                    s.plate = { id: dish.id, x: l.chef[0] + 26, y: l.feet - 50 * l.chef[1], size: l.plate[2] * 0.6 }
+                    await carry({ x: l.plate[0], y: l.plate[1], size: l.plate[2] }, 700)
+                    const who = Object.keys(dish.fails)[0]
+                    if (!who) return finish()
+                    await stage.wait(250)
+                    s.upset = who
+                    s.known[who] = true
+                    s.say = dish.say
+                    await stage.wait(2600)
+                    s.talking = true
+                    await spend('talk', 10, 1500)
+                    s.talking = false
+                    await carry({ x: l.pile[0], y: l.pile[1] - s.wasted.length * 9 * l.plate[2] - 14, size: l.plate[2] * 0.62 }, 600)
+                    s.wasted.push(dish.id)
+                    s.plate = null
+                    s.upset = null
+                    s.say = `${dish.say} Ten minutes of talking, and ${DISHES.filter(one => !ruledOut(one)).length === 1 ? 'only one dish is left' : 'you know one thing more'}.`
+                })
+            }
+
+            function ask(who) {
+                const one = FAMILY.find(({ id }) => id === who)
+                stage.play(async () => {
+                    s.asked++
+                    s.asking = who
+                    s.say = 'You ask, and you wait for the answer. It takes a while, as it always has.'
+                    await spend('talk', 10, 1300)
+                    s.known[who] = true
+                    s.asking = null
+                    const left = DISHES.filter(dish => !ruledOut(dish)).length
+                    s.say = one.say + (left === 1 ? ' That leaves only one dish.' : '')
+                })
+            }
+
+            function finish() {
+                const l = layout()
+                s.done = true
+                stage.burst(l.plate[0], l.plate[1] - 20, { n: 44, speed: 270 })
+                const wrong = s.wasted.length
+                if (!wrong && !s.asked) s.say = 'Dinner at 18:05. That was a lucky guess, one dish in five. Play it again with another dish, because most projects do not go like this.'
+                else if (!wrong) s.say = `Dinner is served at ${time(s.minutes)}, and nothing was thrown away. Only five minutes of it was cooking.${s.asked > 2 ? ' Two questions can be enough, if they are the right two.' : ' The rest went on finding out what to cook.'}`
+                else s.say = `Dinner is served at ${time(s.minutes)}, after ${word(s.cooked)} dinners. You had the conversation in the end, only later, and next to ${word(wrong)} untouched ${wrong === 1 ? 'plate' : 'plates'}.`
+            }
+
+            function drawStrip({ x, y, w }) {
+                const at = minutes => x + w * minutes / 60
+                return h('g', { 'font-size': 12.5, 'font-weight': 700 },
+                    h('rect', { x, y: y - 13, width: 11, height: 11, rx: 3, fill: 'var(--orange)' }),
+                    h('text', { x: x + 16, y: y - 3, fill: 'var(--cream)' }, `Cooking ${total('cook')} min`),
+                    h('rect', { x: x + 118, y: y - 13, width: 11, height: 11, rx: 3, fill: '#8fa3e0' }),
+                    h('text', { x: x + 134, y: y - 3, fill: 'var(--cream)' }, `Talking ${total('talk')} min`),
+                    h('text', { 'x': x + w, 'y': y - 3, 'text-anchor': 'end', 'fill': 'var(--sun)', 'font-size': 15 }, time(s.minutes)),
+                    h('rect', { x, y: y + 4, width: w, height: 14, rx: 7, fill: 'var(--dusk)' }),
+                    h('g', null, s.parts.map((part, i) => h('rect', { key: i, x: at(part.from), y: y + 4, width: Math.max(0, at(part.to) - at(part.from) - 1.500), height: 14, rx: 4, fill: part.kind === 'cook' ? 'var(--orange)' : '#8fa3e0' }))),
+                    h('g', { 'fill': 'var(--mist)', 'font-size': 11, 'font-weight': 600, 'text-anchor': 'middle' }, [0, 15, 30, 45, 60].map(m => h('text', { key: m, x: at(m), y: y + 32, 'text-anchor': m === 0 ? 'start' : m === 60 ? 'end' : 'middle' }, time(m)))))
+            }
+
+            function drawFridge([x, y, w, height]) {
+                const open = s.known.dad || s.asking === 'dad'
+                const u = w / 76
+                return h('g', { transform: `translate(${x} ${y})` },
+                    h('rect', { width: w, height, rx: 9 * u, fill: open ? '#fff6d8' : '#dfe5f6' }),
+                    open
+                        ? h('g', { class: 'fade' },
+                            h('rect', { x: 5 * u, y: 5 * u, width: w - 10 * u, height: height - 12 * u, rx: 5 * u, fill: '#ffe9a8' }),
+                            h('path', { 'd': `M${5 * u} ${height * 0.34}h${w - 10 * u}M${5 * u} ${height * 0.63}h${w - 10 * u}`, 'stroke': '#c9b06a', 'stroke-width': 3 * u }),
+                            h('g', { fill: '#fff' }, [0, 1, 2, 3].map(n => h('ellipse', { cx: (17 + n * 13) * u, cy: height * 0.34 - 9 * u, rx: 5 * u, ry: 7 * u, stroke: '#d8c9a0', 'stroke-width': 0.8 }))),
+                            h('rect', { x: 12 * u, y: height * 0.63 - 19 * u, width: 21 * u, height: 17 * u, rx: 2, fill: '#fff', stroke: '#d8c9a0' }),
+                            h('g', { fill: '#e0492a' }, h('circle', { cx: 46 * u, cy: height * 0.63 - 9 * u, r: 7.5 * u }), h('circle', { cx: 59 * u, cy: height * 0.63 - 8 * u, r: 6.5 * u })),
+                            h('path', { 'd': `M${20 * u} ${height - 16 * u}q${3 * u} ${-24 * u} ${14 * u} ${-20 * u}q${14 * u} ${-8 * u} ${18 * u} ${20 * u}z`, 'fill': 'var(--leaf)' }))
+                        : h('path', { 'd': `M0 ${height * 0.36}h${w}M${9 * u} ${height * 0.14}v${height * 0.12}M${9 * u} ${height * 0.44}v${height * 0.18}`, 'stroke': '#8d9ccb', 'stroke-width': 3.5 * u, 'stroke-linecap': 'round' }))
+            }
+
+            function member(id, l) {
+                const [x, size] = l[id]
+                const upset = s.upset === id
+                const talks = s.talking || s.asking === id
+                const pose = s.done ? 'cheer' : upset ? 'slump' : talks ? (Math.floor(stage.time * 2.2 + x) % 2 ? 'shrug' : 'reach') : 'stand'
+                return person({ key: id, x, y: l.feet, size, look: id, pose, mood: s.done ? 'happy' : upset ? (id === 'gran' ? 'oh' : 'sad') : talks ? 'oh' : 'calm', flip: id === 'dad' })
+            }
+
+            function view() {
+                const l = layout()
+                const { W, H } = stage
+                const [left, right, top] = l.table
+                const u = l.plate[2]
+                const [cx, cy, cr] = l.clock
+                const holding = stage.held
+                const unknown = FAMILY.filter(one => !s.known[one.id])
+                const ready = !stage.busy && !s.done
+
+                const zones = !ready ? [] : holding === 'ask'
+                    ? unknown.map(({ id, name }) => {
+                        const [x, size] = l[id]
+                        const half = id === 'dad' ? 0 : 34 * size + 6
+                        return id === 'dad'
+                            ? { id, label: `Ask ${name}`, x: x - 26 * size, y: l.fridge[1] - 8, w: l.fridge[0] + l.fridge[2] - x + 26 * size + 4, h: l.fridge[3] + 14 }
+                            : { id, label: `Ask ${name}`, x: x - half, y: l.feet - 142 * size, w: half * 2, h: 142 * size - (l.feet - top) + 6 }
+                    })
+                    : [{ id: 'chef', label: 'Give it to the robot', x: l.chef[0] - 50 * l.chef[1], y: l.feet - 138 * l.chef[1], w: 100 * l.chef[1], h: 146 * l.chef[1] }]
+
+                return {
+                    say: s.say,
+                    hint: [l.spot(0), { x: l.chef[0], y: l.feet - 60 * l.chef[1] }],
+                    zones,
+                    actions: [
+                        s.done && { text: 'Next: five robots', main: true, next: 'road' },
+                        (s.cooked || s.asked) && { text: 'Cook again', run: () => stage.restart() },
+                    ],
+                    back: [
+                        h('rect', { y: l.floor, width: W, height: H - l.floor, fill: 'var(--dusk)' }),
+                        h('path', { 'd': `M0 ${l.floor}H${W}`, 'stroke': 'var(--slate)', 'stroke-width': 2 }),
+                        // The clock on the wall
+                        h('g', { 'transform': `translate(${cx} ${cy})`, 'stroke-linecap': 'round' },
+                            h('circle', { 'r': cr, 'fill': 'var(--night)', 'stroke': 'var(--cream)', 'stroke-width': cr / 9 }),
+                            h('path', { 'd': `M0 0V${-cr * 0.68}`, 'stroke': 'var(--cream)', 'stroke-width': cr / 10, 'transform': `rotate(${s.minutes * 6})` }),
+                            h('path', { 'd': `M0 0V${-cr * 0.44}`, 'stroke': 'var(--orange)', 'stroke-width': cr / 7, 'transform': `rotate(${180 + s.minutes / 2})` })),
+                        robot({ x: l.chef[0], y: l.feet, size: l.chef[1], hat: true, eyes: s.cooking ? 'busy' : s.done || s.plate ? 'happy' : 'open', arm: s.cooking ? -70 + Math.sin(stage.time * 18) * 34 : -20, clock: stage.time }),
+                        s.cooking && h('g', { 'fill': 'none', 'stroke': 'var(--mist)', 'stroke-width': 3, 'stroke-linecap': 'round', 'opacity': 0.7 },
+                            [0, 1, 2].map(n => h('path', { d: 'M0 0q-5 -7 0 -14t0 -14', transform: `translate(${l.chef[0] + (38 + n * 9) * l.chef[1]} ${l.feet - 58 * l.chef[1] - ((stage.time * 30 + n * 9) % 22)})` }))),
+                        // Dinners nobody ate
+                        h('g', null, s.wasted.map((id, i) => h('g', { key: id, transform: `translate(${l.pile[0]} ${l.pile[1] - i * 17 * u - 15 * u}) scale(${u * 0.62})` }, dishArt(id)))),
+                        drawFridge(l.fridge),
+                        member('dad', l), member('linh', l), member('minh', l), member('gran', l),
+                        // The table hides everybody's legs
+                        h('path', { d: `M${left + 14} ${top + 8}h${right - left - 28}v${l.feet - top - 4}h${left - right + 28}z`, fill: '#8f3512' }),
+                        h('path', { d: `M${left + 14} ${top + 8}h${right - left - 28}v${l.feet - top - 26}q${(left - right + 28) / 8} 12 ${(left - right + 28) / 4} 0t${(left - right + 28) / 4} 0t${(left - right + 28) / 4} 0t${(left - right + 28) / 4} 0z`, fill: 'var(--orange)' }),
+                        h('rect', { x: left, y: top, width: right - left, height: 11, rx: 5.500, fill: 'var(--ember)' }),
+                        // What you know so far
+                        h('g', null, FAMILY.map(({ id, learned }) => {
+                            const [x, size, nx, ny] = l[id]
+                            const y = l.feet - 134 * size
+                            if (s.known[id]) return note(`known-${id}`, clamp(nx, learned.length * 3.35 + 14, W - learned.length * 3.35 - 14), ny, learned, clamp(x - nx, -24, 24))
+                            if (s.talking || s.asking === id) return h('g', { key: `talk-${id}`, transform: `translate(${x} ${y - 6})` }, h('rect', { x: -20, y: -13, width: 40, height: 24, rx: 12, fill: 'var(--cream)' }), [0, 1, 2].map(n => h('circle', { cx: -9 + n * 9, cy: -1 + Math.sin(stage.time * 9 + n) * 2.500, r: 2.800, fill: 'var(--night)' })))
+                            return h('g', { key: `ask-${id}`, transform: `translate(${x} ${y - 4})` }, h('circle', { 'r': 12, 'fill': '#32325a', 'stroke': 'var(--mist)', 'stroke-width': 1.5 }), h('text', { 'y': 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, 'fill': 'var(--cream)' }, '?'))
+                        })),
+                        s.plate && h('g', { transform: `translate(${s.plate.x.toFixed(1)} ${s.plate.y.toFixed(1)}) scale(${s.plate.size.toFixed(3)})` }, dishArt(s.plate.id)),
+                        drawStrip(l.strip),
+                    ],
+                    tokens: s.done ? [] : [
+                        ...DISHES.map((dish, i) => {
+                            const out = ruledOut(dish)
+                            return stage.token(dish.id, { ...l.spot(i), label: out ? `${dish.name}. ${dish.fails[out]}` : dish.name, disabled: stage.busy || Boolean(out) },
+                                h('span', { class: out ? 'dish out' : 'dish', style: `width:${l.card[0]}px;height:${l.card[1]}px` },
+                                    h('svg', { 'viewBox': '-42 -26 84 58', 'width': 84 * l.art * 0.78, 'height': 58 * l.art * 0.78, 'aria-hidden': 'true' }, dishArt(dish.id)),
+                                    h('span', null, dish.name),
+                                    out && h('b', null, dish.fails[out])))
+                        }),
+                        unknown.length ? stage.token('ask', { ...l.spot(5), label: 'Ask somebody', disabled: stage.busy },
+                            h('span', { class: s.cooked && !s.asked && !stage.busy ? 'ask nudge' : 'ask', style: `width:${l.card[0] - 8}px;height:${l.card[1]}px` },
+                                h('svg', { 'viewBox': '0 0 24 24', 'aria-hidden': 'true' }, h('path', { fill: 'currentColor', d: QUESTION })), 'Ask somebody')) : null,
+                    ],
+                    over: s.done ? [h('p', { class: 'closing', style: `top:${l.closing}px;width:${W * 0.86}px;font-size:${l.font}px` }, 'The talking happens either way.', h('em', null, 'You only choose whether it comes before the cooking or after it.'))] : [],
+                    front: [],
+                }
+            }
+
+            return { start, view, drop: (token, zone) => (token === 'ask' ? ask(zone) : cook(DISHES.find(dish => dish.id === token))) }
+        }
+
+        // ==================================================================
+        // 2. Five Robots, One of You
+        // ==================================================================
+        const STRETCHES = [
+            null,
+            {
+                ahead: 'A lake. An old spreadsheet is running the whole company, and nobody had mentioned it.',
+                options: [
+                    { id: 'across', text: 'Straight on, as planned', way: 'sink', say: 'Wet feet, and one stretch lost. That is a cheap way to find out how deep it is.' },
+                    { id: 'round', text: 'Go round it', say: 'Round it you go. That was not in the plan, and your feet are dry.' },
+                ],
+            },
+            {
+                ahead: 'A rock, and a client who has changed their mind.',
+                options: [
+                    { id: 'ask', text: 'Ask what they need now', say: 'They need to be higher up than anybody had thought, and you can forget about the flag. Finding out cost you one conversation.' },
+                    { id: 'agreed', text: 'Finish what we agreed', way: 'bump', say: 'The robot built it perfectly, straight into the rock. Nobody needs to go there any more.' },
+                ],
+            },
+            {
+                ahead: 'Firm ground, exactly as it was on the map.',
+                options: [
+                    { id: 'clever', text: 'Something much cleverer', way: 'loop', say: 'Very impressive. You have been all the way round, and you are back where you started.' },
+                    { id: 'plan', text: 'Straight on, as planned', say: 'Sometimes the plan is simply right. Take it, and then look again.' },
+                ],
+            },
+            {
+                ahead: 'One more stretch, uphill. You can almost see over the top.',
+                options: [{ id: 'last', text: 'One more step' }],
+            },
+        ]
+
+        const lengthOf = points => points.slice(1).reduce((sum, point, i) => sum + Math.hypot(point.x - points[i].x, point.y - points[i].y), 0)
+
+        /** The point at part p of a line, and the line up to there. */
+        function along(points, p) {
+            let left = lengthOf(points) * clamp(p, 0, 1)
+            const line = [points[0]]
+            for (let i = 1; i < points.length; i++) {
+                const [a, b] = [points[i - 1], points[i]]
+                const length = Math.hypot(b.x - a.x, b.y - a.y)
+                if (left <= length) {
+                    const part = length ? left / length : 0
+                    line.push({ x: mix(a.x, b.x, part), y: mix(a.y, b.y, part) })
+                    break
+                }
+                left -= length
+                line.push(b)
+            }
+            return { line, at: line[line.length - 1] }
+        }
+        const path = points => points.map((point, i) => `${i ? 'L' : 'M'}${point.x.toFixed(1)} ${point.y.toFixed(1)}`).join('')
+
+        function road(stage) {
+            const START = 'This is the plan: a straight road to the flag. Nobody has seen the ground under the fog, but five robots are ready, one for each stretch.'
+            let s
+
+            /** `plan` is the line on the map, `real` is where the ground turns out to be. The field behind the road ends `far` above it. */
+            const layout = () => {
+                const narrow = stage.narrow
+                const [x0, gap] = narrow ? [22, 57] : [70, 122]
+                return {
+                    narrow, gap,
+                    x: [0, 1, 2, 3, 4, 5].map(i => x0 + i * gap),
+                    plan: narrow ? [240, 220, 200, 180, 160, 140] : [276, 254, 232, 210, 188, 166],
+                    real: narrow ? [240, 264, 268, 206, 192, 126] : [276, 304, 308, 236, 220, 122],
+                    far: narrow ? 10 : 14, dip: narrow ? 22 : 31, tray: narrow ? 330 : 366,
+                    you: narrow ? 0.54 : 0.66, bot: narrow ? 0.44 : 0.56,
+                    card: narrow ? [160, 54] : [236, 52],
+                    spot: (i, n) => narrow ? { x: n === 1 ? 180 : 94 + i * 172, y: 434 } : { x: n === 1 ? 254 : 136 + i * 252, y: 440 },
+                    seat: i => narrow ? { x: 180 + (i - 2.5) * 46, y: 519 } : { x: 548 + (i - 1) * 54, y: 465 },
+                }
+            }
+
+            function start() {
+                const l = layout()
+                s = {
+                    say: START, phase: 'plan', at: 0, building: false, planks: [0, 1, 2, 3, 4].map(() => ({ grow: 0, sink: 0, fall: 0 })), done: [], attempt: null,
+                    fog: l.x[0] + 16, you: { x: l.x[0], y: l.real[0], walked: null, flip: false, lean: 0, mood: 'happy', pose: 'stand' },
+                    tried: [], built: 0, used: 0, first: false, tray: 0, flag: 1, dawn: 0, wet: false,
+                }
+                s.bots = [0, 1, 2, 3, 4].map(i => post(i, l))
+            }
+
+            /** Where a robot wants to be: at the end of what it is building, ready over the road, or on the tray for a rest. */
+            function post(i, l) {
+                const { x, plan, real, gap, narrow } = l
+                if (i && s.tray > 0.6) return l.seat(i)
+                if (!i && s.first && s.at) {
+                    if (s.building) {
+                        const { at } = along(s.attempt.points, s.attempt.grow)
+                        return { x: at.x + 5, y: at.y - (narrow ? 12 : 16) }
+                    }
+                    // Next to you at the top, once the last stretch is there
+                    if (s.at === 5 || (s.at === 4 && s.attempt)) return { x: x[5] + (narrow ? 32 : 42), y: real[5] - (narrow ? 12 : 16) }
+                    return { x: x[s.at] + gap * (s.at === 4 ? 0.5 : 0.8), y: (s.at === 4 ? real[4] : Math.min(real[s.at], real[s.at + 1])) - (narrow ? 72 : 96) }
+                }
+                const part = s.building ? s.planks[i].grow : 0.5
+                const to = { x: mix(x[i], x[i + 1], part), y: mix(plan[i], plan[i + 1], part) - (narrow ? 15 : 18) }
+                // Out of the way when somebody walks underneath.
+                if (!s.building && s.phase !== 'plan' && Math.abs(to.x - s.you.x) < gap * 0.42) to.y = Math.min(to.y, s.you.y - 140 * l.you)
+                return to
+            }
+
+            function tick(dt) {
+                const l = layout()
+                s.bots.forEach((bot, i) => {
+                    const to = post(i, l)
+                    const pull = stage.calm ? 1 : 1 - Math.exp(-(s.building ? 16 : 5) * dt)
+                    bot.x += (to.x - bot.x) * pull
+                    bot.y += (to.y - bot.y) * pull
+                })
+            }
+
+            /** The line of a stretch, and of the ways in which it can go wrong. */
+            function stretch(i, way) {
+                const l = layout()
+                const [x, y, to, end] = [l.x[i], l.real[i], l.x[i + 1], l.real[i + 1]]
+                const curve = (n, point) => Array.from({ length: n + 1 }, (_, k) => point(k / n))
+                if (way === 'sink') return [{ x, y }, { x: to, y: end }]
+                if (way === 'bump') return [{ x, y }, { x: x + l.gap * 0.44, y: y - 10 }]
+                if (way === 'loop') {
+                    const r = l.gap * (l.narrow ? 0.6 : 0.42)
+                    return [{ x, y }, ...curve(28, p => ({ x: x + l.gap * 0.5 + Math.sin(p * Math.PI * 2) * r, y: y - r + Math.cos(p * Math.PI * 2) * r })), { x, y }]
+                }
+                if (i === 1) return curve(14, p => ({ x: mix(x, to, p), y: mix(y, end, p) + Math.sin(p * Math.PI) * l.dip }))
+                if (i === 2) return Array.from({ length: 6 }, (_, k) => [{ x: mix(x, to, k / 6), y: mix(y, end, k / 6) }, { x: mix(x, to, (k + 1) / 6), y: mix(y, end, k / 6) }]).flat().concat({ x: to, y: end })
+                if (i === 4) return curve(12, p => ({ x: mix(x, to, p), y: mix(y, end, p ** 1.5) }))
+                return [{ x, y }, { x: to, y: end }]
+            }
+
+            async function walk(points, ms, from = 0, to = 1) {
+                const distance = lengthOf(points) * Math.abs(to - from)
+                const loop = points[0].x === points[points.length - 1].x
+                Object.assign(s.you, { pose: 'stand', flip: to < from })
+                await stage.tween(ms, (p) => {
+                    const { line, at } = along(points, mix(from, to, p))
+                    const before = line[line.length - 2]
+                    Object.assign(s.you, { x: at.x, y: at.y, walked: distance * p, lean: loop && line.length > 2 && line.length < points.length ? Math.atan2(at.y - before.y, at.x - before.x) * 180 / Math.PI : 0 })
+                }, ease.linear)
+                Object.assign(s.you, { walked: null, lean: 0 })
+            }
+
+            const lift = (to, ms = 900) => {
+                const from = s.fog
+                return stage.tween(ms, p => (s.fog = mix(from, to, p)))
+            }
+
+            function startAll() {
+                stage.play(async () => {
+                    s.building = true
+                    s.say = 'All five start at once. Nobody has to wait for anybody.'
+                    await stage.tween(2100, p => s.planks.forEach(plank => (plank.grow = p)), ease.linear)
+                    s.building = false
+                    s.phase = 'built'
+                    s.built = 5
+                    s.say = 'Five stretches in the time of one, and every robot says that it is done. Now somebody has to walk it.'
+                })
+            }
+
+            function walkIt() {
+                stage.play(async () => {
+                    const l = layout()
+                    s.phase = 'walk'
+                    s.say = 'Off you go. The first stretch feels a little soft.'
+                    lift(l.x[1] + 10, 1700)
+                    await stage.tween(2000, (p) => {
+                        s.planks[0].sink = p
+                        Object.assign(s.you, { x: mix(l.x[0], l.x[1], p), y: mix(l.real[0], mix(l.plan[1], l.real[1], p), p), walked: l.gap * p })
+                    }, ease.linear)
+                    Object.assign(s.you, { walked: null, mood: 'oh', pose: 'shrug' })
+                    s.used = 1
+                    await lift(stage.W + 160, 1700)
+                    s.phase = 'stuck'
+                    s.say = 'The ground was softer than on the map, so your stretch came out lower, and the next one starts in the air. And look what was under the fog: a lake, a rock and a hill.'
+                })
+            }
+
+            function oneAtATime() {
+                stage.play(async () => {
+                    const l = layout()
+                    Object.assign(s, { first: true, built: 0, used: 0, say: 'Down it comes. Four robots can have a rest, and they do not mind.' })
+                    stage.burst((l.x[2] + l.x[4]) / 2, l.plan[3], { n: 34, wide: l.gap * 3.4, colors: ['#d8cdb4', '#b39a72', 'var(--mist)'], speed: 90, up: 40 })
+                    await stage.tween(1100, p => s.planks.forEach((plank, i) => (plank.fall = i ? p * p : 0)), ease.linear)
+                    s.at = 1
+                    Object.assign(s.you, { pose: 'stand', mood: 'calm' })
+                    lift(l.x[2] + 14, 1100)
+                    await stage.tween(800, p => (s.tray = p))
+                    s.phase = 'step'
+                    s.say = 'Now you can see one stretch ahead, and no further. That is enough. Drag your next step onto the road.'
+                })
+            }
+
+            function take(id) {
+                const option = STRETCHES[s.at].options.find(one => one.id === id)
+                stage.play(async () => {
+                    const l = layout()
+                    const points = stretch(s.at, option.way)
+                    s.attempt = { points, grow: 0, fall: 0 }
+                    s.built++
+                    s.building = true
+                    s.you.mood = 'calm'
+                    s.say = 'One robot builds it, and you can watch it from here.'
+                    await stage.tween(option.way === 'loop' ? 1400 : 900, p => (s.attempt.grow = p), ease.linear)
+                    s.building = false
+                    await stage.wait(250)
+                    if (option.way) return goWrong(option, points, l)
+
+                    await walk(points, 1300)
+                    s.done.push(points)
+                    Object.assign(s, { attempt: null, used: s.used + 1, at: s.at + 1, tried: [] })
+                    s.you.mood = 'happy'
+                    if (id === 'ask') stage.tween(900, p => (s.flag = 1 - p * 0.8))
+                    if (s.at === 5) return arrive(l)
+                    s.say = option.say
+                    await lift(l.x[s.at + 1] + 14)
+                })
+            }
+
+            async function goWrong(option, points, l) {
+                if (option.way === 'loop') await walk(points, 2500)
+                else {
+                    const far = option.way === 'sink' ? 0.5 : 0.84
+                    await walk(points, 900, 0, far)
+                    s.you.mood = 'oh'
+                    if (option.way === 'sink') {
+                        s.wet = true
+                        stage.burst(s.you.x, s.you.y, { n: 30, colors: ['#8fa3e0', 'var(--cream)', '#4a62ad'], speed: 130, up: 210, gravity: 700, wide: 30 })
+                        const { y } = s.you
+                        const sink = p => Object.assign(s.you, { y: y + p * 30 * l.you, pose: 'shrug' })
+                        await stage.tween(420, (p) => {
+                            s.attempt.fall = p * 0.55
+                            sink(p)
+                        })
+                        await stage.wait(700)
+                        await stage.tween(300, p => sink(1 - p))
+                        s.wet = false
+                    }
+                    else {
+                        stage.burst(s.you.x + 12, s.you.y - 60 * l.you, { n: 14, speed: 110, up: 60, size: 6 })
+                        s.you.pose = 'shrug'
+                        await stage.wait(700)
+                    }
+                    await walk(points, 800, far, 0)
+                }
+                Object.assign(s.you, { flip: false, mood: 'calm', pose: 'stand' })
+                const { fall } = s.attempt
+                await stage.tween(450, p => (s.attempt.fall = mix(fall, 1, p)))
+                Object.assign(s, { attempt: null, tried: [...s.tried, option.id], say: option.say })
+            }
+
+            async function arrive(l) {
+                s.you.pose = 'cheer'
+                s.say = 'And there it is.'
+                lift(stage.W + 160, 900)
+                const { flag } = s
+                await stage.tween(1700, (p) => {
+                    s.dawn = p
+                    s.flag = flag * (1 - p)
+                })
+                stage.burst(l.x[5], l.real[5] - 50, { n: 46, speed: 280 })
+                s.phase = 'end'
+                s.say = `This place was not on the map, and the view is better. All at once, one stretch out of five was any use. One step at a time, it was ${word(s.used)} out of ${word(s.built)}.`
+            }
+
+            // ---- The picture
+            const planks = (key, points, opacity = 1, shift = '') => h('g', { key, opacity, transform: shift, 'fill': 'none', 'stroke-linejoin': 'round' },
+                h('path', { 'd': path(points), 'stroke': '#8a6a44', 'stroke-width': stage.narrow ? 8 : 11, 'transform': 'translate(0 5)' }),
+                h('path', { 'd': path(points), 'stroke': '#ead9b4', 'stroke-width': stage.narrow ? 5 : 7, 'transform': 'translate(0 3)' }),
+                h('path', { 'd': path(points), 'stroke': '#b39a72', 'stroke-width': stage.narrow ? 5 : 7, 'stroke-dasharray': stage.narrow ? '1 7' : '1.5 11', 'transform': 'translate(0 3)' }))
+
+            const lakeOf = l => ({ cx: l.x[1] + l.gap * 0.5, cy: l.real[1] + 3, rx: l.gap * 0.4, ry: l.narrow ? 7.5 : 11 })
+
+            function sky(l) {
+                const { W, H } = stage
+                const [sunrise, r] = l.narrow ? [112, 24] : [104, 36]
+                return h('g', null,
+                    h('defs', null, h('linearGradient', { 'id': 'dawn', 'x1': 0, 'y1': 0, 'x2': 0, 'y2': 1 },
+                        h('stop', { 'offset': 0, 'stop-color': '#2a2050' }), h('stop', { 'offset': 0.28, 'stop-color': '#8a3f5c' }), h('stop', { 'offset': 0.52, 'stop-color': '#ff9a5c' }))),
+                    h('g', { fill: 'var(--mist)', opacity: 0.6 }, Array.from({ length: 26 }, (_, i) => h('circle', { cx: (i * 149) % W, cy: 12 + (i * 53) % 150, r: 1.3 }))),
+                    s.dawn > 0 && h('g', { opacity: s.dawn },
+                        h('rect', { width: W, height: H, fill: 'url(#dawn)' }),
+                        h('circle', { cx: l.x[3] + l.gap * 0.35, cy: sunrise + (1 - s.dawn) * 110, r: r * 1.5, fill: 'var(--sun)', opacity: 0.25 }),
+                        h('circle', { cx: l.x[3] + l.gap * 0.35, cy: sunrise + (1 - s.dawn) * 110, r, fill: 'var(--sun)' })))
+            }
+
+            function land(l) {
+                const { x, real, gap, far, narrow } = l
+                const { W, H } = stage
+                const back = narrow ? 176 : 178
+                const field = `M0 ${real[0] - far}H${x[0]}L${x[1]} ${real[1] - far}H${x[2] + gap * 0.42}L${x[3]} ${real[3] - far}L${x[4]} ${real[4] - far}Q${x[4] + gap * 0.62} ${real[4] - far} ${x[5] - gap * 0.08} ${real[5] + 3}H${W}V${H}H0z`
+                const hills = `M0 ${back}q${W * 0.13} -46 ${W * 0.28} -8t${W * 0.3} 0t${W * 0.45} -34V${H}H0z`
+                const lake = lakeOf(l)
+                const rise = real[2] - real[3]
+                const crag = points => `M${points.map(([right, up]) => `${(x[2] + gap * right).toFixed(1)} ${(real[2] - rise * up).toFixed(1)}`).join('L')}z`
+                const ground = at => at < x[0] ? real[0] : at > x[5] ? real[5] : mix(real[Math.floor((at - x[0]) / gap)], real[Math.min(5, Math.floor((at - x[0]) / gap) + 1)], ((at - x[0]) / gap) % 1)
+                const tree = (at, size, y) => h('g', { transform: `translate(${at.toFixed(1)} ${y.toFixed(1)}) scale(${size})` },
+                    h('path', { 'd': 'M0 2v-20', 'stroke': '#7a5236', 'stroke-width': 5, 'stroke-linecap': 'round' }), h('path', { d: 'M-16 -15q-4 -14 9 -18q3 -14 15 -7q13 2 9 16q-3 11 -16 10q-12 3 -17 -1z', fill: '#478f66' }), h('path', { d: 'M-3 -38q5 -2 8 2q8 1 8 9q-10 5 -16 -11z', fill: '#5fae7c' }))
+                return h('g', null,
+                    h('path', { d: hills, fill: '#22223f' }),
+                    h('path', { d: hills, fill: '#4a2a55', opacity: s.dawn }),
+                    // The field, and the trees at the end of it
+                    h('path', { d: field, fill: '#3a3a6b' }),
+                    h('g', { 'stroke': '#50508a', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'fill': 'none' }, Array.from({ length: narrow ? 12 : 22 }, (_, i) => {
+                        const at = (i * 137 + 22) % W
+                        return h('path', { d: 'M0 0l-2.5 -6M4 0l.5 -8M8 0l3 -5', transform: `translate(${at} ${(ground(at) + 42 + (i * 47) % 110).toFixed(1)})` })
+                    })),
+                    !narrow && tree(26, 1.05, real[0] - far),
+                    tree(x[3] + gap * 0.3, narrow ? 0.75 : 1.1, mix(real[3], real[4], 0.3) - far),
+                    tree(x[3] + gap * 0.72, narrow ? 1 : 1.4, mix(real[3], real[4], 0.72) - far),
+                    // The lake
+                    h('ellipse', { ...lake, 'fill': '#33519b', 'stroke': '#2b2b54', 'stroke-width': 3 }),
+                    h('g', { 'fill': 'none', 'stroke': '#8fa3e0', 'stroke-width': 1.8, 'stroke-linecap': 'round' }, [[-0.42, -2], [0.1, 4], [0.36, -3]].map(([right, down], i) => h('path', { d: 'M0 0q3.5 -3.5 7 0t7 0', transform: `translate(${(lake.cx + lake.rx * right - 7 + Math.sin(stage.time * 1.4 + i * 2) * 2).toFixed(1)} ${lake.cy + down * lake.ry / 11})` }))),
+                    // The rock
+                    h('path', { d: crag([[0.4, -0.12], [0.36, 0.14], [0.43, 0.42], [0.52, 0.5], [0.57, 0.76], [0.7, 0.82], [0.79, 1.02], [0.98, 1.06], [1.1, 0.78], [0.96, 0.4], [0.7, 0.04]]), fill: '#8486c6' }),
+                    h('path', { d: crag([[0.79, 1.02], [0.98, 1.06], [1.1, 0.78], [0.96, 0.4], [0.7, 0.04], [0.62, 0.36], [0.74, 0.56]]), fill: '#6466a6' }),
+                    h('path', { d: crag([[0.43, 0.42], [0.52, 0.5], [0.57, 0.76], [0.62, 0.36], [0.5, 0.2]]), fill: '#9c9ed8' }),
+                    h('path', { d: field, fill: '#ff9a5c', opacity: s.dawn * 0.13 }))
+            }
+
+            function fog(l) {
+                const { W, H } = stage
+                const soft = l.narrow ? 34 : 60
+                const x = s.fog
+                if (x > W + 100) return null
+                return h('g', null,
+                    h('defs', null, h('linearGradient', { id: 'fog', gradientUnits: 'userSpaceOnUse', x1: x, y1: 0, x2: x + soft, y2: 0 }, h('stop', { 'offset': 0, 'stop-color': '#4a4d7c', 'stop-opacity': 0 }), h('stop', { 'offset': 1, 'stop-color': '#4a4d7c' }))),
+                    h('rect', { x, width: Math.max(0, W - x), height: H, fill: 'url(#fog)' }),
+                    h('g', { fill: '#5b5f93' }, Array.from({ length: 11 }, (_, i) => {
+                        const at = x + soft + 30 + ((i * 97 + stage.time * (7 + i % 3 * 4)) % Math.max(80, W - x + 60))
+                        return h('ellipse', { cx: at.toFixed(1), cy: 84 + (i * 71) % (H - 120), rx: l.narrow ? 40 : 74, ry: l.narrow ? 12 : 18, opacity: clamp((at - x - soft - 20) / 60, 0, 0.5).toFixed(2) })
+                    })))
+            }
+
+            function score(l) {
+                const [left, boxes, next, size] = l.narrow ? [14, 114, 14, 11] : [24, 142, 17, 13]
+                const row = (name, built, used, y) => h('g', { 'transform': `translate(${left} ${y})`, 'font-size': l.narrow ? 12 : 13, 'font-weight': 700 },
+                    h('text', { fill: 'var(--cream)' }, name),
+                    h('g', null, Array.from({ length: built }, (_, i) => h('rect', { 'key': i, 'x': boxes + i * next, 'y': 2 - size, 'width': size, 'height': size, 'rx': 3.5, 'fill': i < used ? 'var(--sun)' : 'none', 'stroke': i < used ? 'var(--sun)' : 'var(--cream)', 'stroke-width': 1.5 }))),
+                    built > 0 && h('text', { x: boxes + built * next + 5, fill: 'var(--cream)', 'font-weight': 600 }, `${used} of ${built} used`))
+                return h('g', null,
+                    (s.built > 0 || s.first) && row('All at once', 5, s.first ? 1 : s.used, 28),
+                    s.first && row('One step at a time', s.built, s.used, 51))
+            }
+
+            function view() {
+                const l = layout()
+                const { W, H } = stage
+                const { x, plan, real, gap, narrow } = l
+                const step = s.phase === 'step' ? STRETCHES[s.at] : null
+                const options = step ? step.options.filter(one => !s.tried.includes(one.id)) : []
+                const tray = mix(H + 4, l.tray, s.tray)
+                const bob = i => Math.sin(stage.time * 2.4 + i * 1.7) * 3
+                const lake = lakeOf(l)
+
+                return {
+                    say: s.say,
+                    hint: step && s.at === 1 ? [l.spot(0, 2), { x: mix(x[1], x[2], 0.5), y: real[1] - 10 }] : null,
+                    zones: step && !stage.busy ? [{ id: 'road', label: 'Put it on the next stretch of the road', x: x[s.at] + 3, y: Math.min(real[s.at], real[s.at + 1]) - (narrow ? 60 : 82), w: gap - 6, h: Math.abs(real[s.at] - real[s.at + 1]) + (narrow ? 92 : 122) }] : [],
+                    actions: [
+                        s.phase === 'plan' && { text: 'Start all five', main: true, off: stage.busy, run: startAll },
+                        (s.phase === 'built' || s.phase === 'walk') && { text: 'Walk it', main: true, off: stage.busy, run: walkIt },
+                        s.phase === 'stuck' && { text: 'Now one step at a time', main: true, off: stage.busy, run: oneAtATime },
+                        s.phase === 'end' && { text: 'Next: your own paper', main: true, next: 'paper' },
+                        s.phase !== 'plan' && { text: 'Start again', run: () => stage.restart() },
+                    ],
+                    back: [
+                        sky(l),
+                        land(l),
+                        h('g', null, s.done.map((points, i) => planks(i, points))),
+                        fog(l),
+                        // The plan is drawn on the map, so no fog can hide it
+                        h('path', { 'd': `M${x[0]} ${plan[0]}L${x[5]} ${plan[5]}`, 'stroke': 'var(--sun)', 'stroke-width': 2, 'stroke-dasharray': '3 8', 'stroke-linecap': 'round', 'opacity': 0.75 * s.flag }),
+                        h('g', { transform: `translate(${x[5]} ${plan[5]}) scale(${narrow ? 0.72 : 1})`, opacity: s.flag }, h('path', { 'd': 'M0 4V-42', 'stroke': 'var(--cream)', 'stroke-width': 3.5, 'stroke-linecap': 'round' }), h('path', { d: 'M1 -42q12 -5 24 1l-6 8l6 8q-12 -6 -24 0z', fill: 'var(--orange)' })),
+                        h('g', null, s.planks.map((plank, i) => {
+                            if (!plank.grow || plank.fall >= 1) return null
+                            const end = i ? plan[i + 1] : mix(plan[1], real[1], plank.sink)
+                            const { line } = along([{ x: x[i], y: plan[i] }, { x: x[i + 1], y: end }], plank.grow)
+                            return planks(i, line, 1 - plank.fall, plank.fall ? `translate(0 ${plank.fall * 170}) rotate(${plank.fall * (i % 2 ? 16 : -14)} ${x[i] + gap / 2} ${plan[i]})` : null)
+                        })),
+                        h('clipPath', { id: 'wet' }, h('path', { d: `M0 0H${W}V${lake.cy}H${lake.cx + lake.rx}a${lake.rx} ${lake.ry} 0 0 1 ${-lake.rx * 2} 0H0z` })),
+                        h('g', { 'clip-path': s.wet ? 'url(#wet)' : null },
+                            s.attempt && planks('attempt', along(s.attempt.points, s.attempt.grow).line, 1 - s.attempt.fall * 0.9, s.attempt.fall ? `translate(0 ${s.attempt.fall * 26})` : null),
+                            person({ ...s.you, size: l.you })),
+                        // Up to the knees in it
+                        s.wet && h('path', { d: `M${lake.cx - lake.rx} ${lake.cy}a${lake.rx} ${lake.ry} 0 0 0 ${lake.rx * 2} 0z`, fill: '#33519b', opacity: 0.85 }),
+                        h('rect', { y: tray, width: W, height: H, fill: 'var(--dusk)' }),
+                        h('path', { 'd': `M0 ${tray}H${W}`, 'stroke': 'var(--slate)', 'stroke-width': 2 }),
+                        h('g', null, s.bots.map((bot, i) => {
+                            const seat = l.seat(i)
+                            const resting = i > 0 && s.tray > 0.6 && Math.hypot(bot.x - seat.x, bot.y - seat.y) < 3
+                            const works = s.building && (!i || !s.first)
+                            return robot({
+                                key: i, x: bot.x, y: bot.y + (resting ? 0 : bob(i)), size: l.bot, fly: !resting, tool: resting ? null : 'hammer', clock: stage.time,
+                                eyes: resting ? 'sleep' : works ? 'busy' : s.phase === 'built' || s.phase === 'end' ? 'happy' : 'open', arm: resting ? -14 : works ? -60 + Math.sin(stage.time * 20) * 45 : -30,
+                            })
+                        })),
+                        // An AI will always tell you that it has finished
+                        s.phase === 'built' && h('g', { class: 'fade' }, s.bots.map((bot, i) => h('g', { transform: `translate(${bot.x.toFixed(1)} ${(bot.y - (narrow ? 58 : 73) + bob(i)).toFixed(1)}) scale(${narrow ? 0.9 : 1})` },
+                            h('rect', { x: -22, y: -11, width: 44, height: 21, rx: 9, fill: 'var(--leaf)' }), h('text', { 'y': 4.5, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, 'fill': 'var(--night)' }, 'Done')))),
+                        score(l),
+                    ],
+                    tokens: options.map(option => stage.token(`${s.at}-${option.id}`, { ...l.spot(step.options.indexOf(option), step.options.length), from: { x: W / 2, y: H + 60 }, label: option.text, disabled: stage.busy },
+                        h('span', { class: 'option', style: `width:${l.card[0]}px;height:${l.card[1]}px;font-size:${narrow ? 14.5 : 15}px` }, option.text))),
+                    over: [
+                        step && h('p', { key: s.at, class: 'ahead', style: `left:${narrow ? 16 : 24}px;top:${l.tray + 11}px;width:${narrow ? W - 32 : 700}px` }, h('b', null, 'Ahead: '), step.ahead),
+                        s.phase === 'end' && h('p', { key: 'end', class: 'closing', style: `top:${l.tray + (narrow ? 26 : 23)}px;width:${narrow ? 324 : 470}px;font-size:${narrow ? 20 : 24}px;${narrow ? '' : 'left:262px'}` }, 'The robots can work side by side.', h('em', null, 'You can only take one step at a time.')),
+                    ],
+                    front: [],
+                }
+            }
+
+            return { start, view, tick, drop: token => take(token.split('-')[1]) }
+        }
+
+        // ==================================================================
+        // 3. Fold the Paper
+        // ==================================================================
+        const EXAMPLES = {
+            'Example: a client portal': {
+                want: 'One place where my clients can see for themselves where everything stands.',
+                need: 'Help with the payments and the paperwork.',
+                step: 'A list of what each client pays for, and until when it is paid.',
+            },
+            'Example: tonight\'s dinner': {
+                want: 'A family that enjoys eating together.',
+                need: 'A dinner tonight that Grandmother can eat too.',
+                step: 'Open the fridge and look.',
+            },
+        }
+        const BRIEF = [
+            { id: 'why', label: 'What do you want, and why?', short: 'What I want, and why', hint: 'One page that shows who has paid for what, so that nobody has to ask.' },
+            { id: 'done', label: 'What does "done" mean?', short: 'Done means', hint: 'Every client is on it, with the price and the date.' },
+            { id: 'leave', label: 'What should it leave alone?', short: 'Leave alone', hint: 'The website, and anything that sends an email.' },
+            { id: 'check', label: 'How will you check the result?', short: 'I will check it like this', hint: 'I will look up five clients by hand.' },
+        ]
+        const REVIEW = [
+            { id: 'well', label: 'What went well?' },
+            { id: 'bad', label: 'What did not?' },
+            { id: 'better', label: 'What should be improved?' },
+        ]
+
+        function foldThePaper(card) {
+            const STORE = 'skill-wanderer:one-step-paper'
+            const blank = () => ({ mode: 'write', agent: false, want: '', need: '', step: '', next: '', why: '', done: '', leave: '', check: '', well: '', bad: '', better: '', before: null, log: [] })
+            const SAY = {
+                write: 'Write your three lines, or borrow an example. Then fold the paper so that only the last line shows.',
+                folded: 'This is the only line you need for now. The other two are inside the fold. They are written down, so you are allowed to forget them.',
+                back: 'Do not unfold it yet. Write down what you have learned first, or the old plan will tell you what you were supposed to learn.',
+                compare: 'Now compare the two sides. The step is done, so write the next one in its place. You are just as free to change the lines above it, even the top one.',
+            }
+
+            const desk = card.appendChild(document.createElement('div'))
+            desk.className = 'desk'
+            desk.tabIndex = -1
+            const bar = card.appendChild(document.createElement('div'))
+            bar.className = 'bar'
+
+            /** The paper from last time. Anything that does not look like one is left out. */
+            function load() {
+                const paper = blank()
+                try {
+                    const saved = JSON.parse(localStorage.getItem(STORE))
+                    if (!saved || !SAY[saved.mode]) return paper
+                    for (const key in paper) if (typeof saved[key] === typeof paper[key]) paper[key] = saved[key]
+                }
+                catch { /* Nothing there, or nothing that can be read. */ }
+                if (!Array.isArray(paper.log)) paper.log = []
+                if (paper.mode !== 'write') paper.before = paper.before || { want: paper.want, need: paper.need }
+                return paper
+            }
+            let s = load()
+            let say = s.mode === 'write' ? SAY.write : `Welcome back. ${SAY[s.mode]}`
+            let busy = false
+            let sure = false
+
+            function save() {
+                try {
+                    if (s.mode === 'write' && !s.want && !s.need && !s.step) localStorage.removeItem(STORE)
+                    else localStorage.setItem(STORE, JSON.stringify(s))
+                }
+                catch { /* A private window, or no room: the paper still works, it is only not kept. */ }
+            }
+
+            /** Browsers that cannot fit a text field to its text by themselves get some help. */
+            const fits = CSS.supports('field-sizing', 'content')
+            function fit(el) {
+                if (fits) return
+                el.style.height = 'auto'
+                el.style.height = `${el.scrollHeight}px`
+            }
+
+            const field = (id, extra = {}) => h('textarea', {
+                'id': `paper-${id}`, 'rows': 1, 'maxlength': 400, 'value': s[id], 'spellcheck': 'true', ...extra,
+                'oninput': (event) => {
+                    s[id] = event.target.value
+                    save()
+                    render()
+                },
+            })
+
+            // ---- Turning and folding
+            const turner = () => desk.querySelector('.turner')
+            async function half(from, to) {
+                if (reduced.matches) return
+                await turner().animate([{ transform: `perspective(2400px) rotateY(${from}deg)` }, { transform: `perspective(2400px) rotateY(${to}deg)` }], { duration: 280, easing: from ? 'ease-out' : 'ease-in', fill: 'forwards' }).finished
+            }
+            async function turnTo(mode) {
+                await half(0, 90)
+                s.mode = mode
+                render()
+                await half(-90, 0)
+                turner().getAnimations().forEach(animation => animation.cancel())
+            }
+            const pause = ms => new Promise(done => setTimeout(done, reduced.matches ? 0 : ms))
+
+            /** The notes come and go next to the paper. It slides over to make room for them. */
+            function change(mode) {
+                const sheet = desk.querySelector('.sheet')
+                const from = sheet.getBoundingClientRect().left
+                s.mode = mode
+                render()
+                const by = from - sheet.getBoundingClientRect().left
+                if (by && !reduced.matches) sheet.animate([{ transform: `translateX(${by}px)` }, { transform: 'none' }], { duration: 500, easing: 'cubic-bezier(0.5, 0, 0.3, 1)' })
+            }
+
+            /** On a small screen the buttons are far below the paper. Go back up to it. */
+            function reveal() {
+                const { top } = desk.getBoundingClientRect()
+                if (top < 0) scrollBy({ top: top - 12, behavior: reduced.matches ? 'instant' : 'smooth' })
+            }
+
+            /** Runs one move at a time, and then puts the reader where the writing goes on. */
+            async function act(event, move, focus) {
+                if (busy) return
+                busy = true
+                sure = false
+                await move()
+                say = SAY[s.mode]
+                busy = false
+                save()
+                render()
+                // Pressed with a key, not a pointer. On a phone, the keyboard should not jump up by itself.
+                const el = focus && document.getElementById(`paper-${focus}`)
+                if (event.detail === 0 && el) el.focus()
+            }
+
+            function fold(event, id) {
+                if (!s[id].trim()) {
+                    say = 'Write the last line first. It is the only one you will see for a while.'
+                    render()
+                    document.getElementById(`paper-${id}`).focus()
+                    return
+                }
+                return act(event, async () => {
+                    if (id === 'next') {
+                        const { step, well, bad, better, before } = s
+                        s.log.push({ step, well, bad, better, want: before.want !== s.want ? before.want : '', need: before.need !== s.need ? before.need : '' })
+                        Object.assign(s, { step: s.next, next: '', agent: false, why: '', done: '', leave: '', check: '', well: '', bad: '', better: '' })
+                    }
+                    s.before = { want: s.want, need: s.need }
+                    change('folded')
+                    await pause(780)
+                })
+            }
+            const turnOver = event => act(event, () => turnTo('back'), 'well')
+            const unfold = event => act(event, async () => {
+                s.agent = false
+                await turnTo('folded')
+                await pause(120)
+                change('compare')
+                await pause(780)
+            }, 'next')
+
+            // ---- Taking it with you
+            async function copy(text, done) {
+                try { await navigator.clipboard.writeText(text) }
+                catch {
+                    const area = document.body.appendChild(document.createElement('textarea'))
+                    area.value = text
+                    area.style.cssText = 'position:fixed;opacity:0'
+                    area.select()
+                    const ok = document.execCommand('copy')
+                    area.remove()
+                    if (!ok) done = 'Your browser did not allow copying. Select the text and copy it by hand.'
+                }
+                say = done
+                render()
+            }
+            const lastTime = () => s.log.length ? s.log[s.log.length - 1].better.trim() : ''
+            function copyBrief() {
+                const open = BRIEF.filter(({ id }) => !s[id].trim()).length
+                copy([
+                    `Task: ${s.step.trim()}`, '',
+                    ...BRIEF.map(({ id, short }) => `${short}: ${s[id].trim() || '(not decided yet)'}`),
+                    ...(lastTime() ? [`Learned last time: ${lastTime()}`] : []), '',
+                    'If anything is unclear, ask me before you start.',
+                ].join('\n'), open
+                    ? `Copied, with ${word(open)} ${open === 1 ? 'answer' : 'answers'} still open. Decide ${open === 1 ? 'that one' : 'those'} before you hand it over.`
+                    : 'Copied. Hand it to your agent, and remember the last answer: checking the result is your part.')
+            }
+            function copyPaper() {
+                const review = entry => [entry.well && `   Went well: ${entry.well}`, entry.bad && `   Did not: ${entry.bad}`, entry.better && `   To improve: ${entry.better}`]
+                copy([
+                    `Long term, what I want: ${s.want}`, `Medium term, what I need: ${s.need}`,
+                    s.mode === 'compare' ? `Just finished: ${s.step}` : `Short term, the step I am on: ${s.step}`,
+                    ...(s.mode === 'compare' ? [...review(s), s.next && `Next step: ${s.next}`] : []),
+                    ...(s.log.length ? ['', 'Steps so far', ...s.log.flatMap((entry, i) => [`${i + 1}. ${entry.step}`, ...review(entry)])] : []),
+                ].filter(line => line !== '' || s.log.length).filter(line => line !== false && line !== undefined).join('\n'), 'Copied. Your paper is ready to paste wherever you keep your notes.')
+            }
+
+            // ---- The two sides
+            function front() {
+                const folded = s.mode === 'folded'
+                const comparing = s.mode === 'compare'
+                const was = id => comparing && s.before && s.before[id].trim() && s.before[id] !== s[id] ? h('p', { class: 'was' }, 'It was: ', h('s', null, s.before[id])) : null
+                const shut = folded || busy
+                const [mine] = Object.values(EXAMPLES)
+                return h('div', { key: 'front', class: folded ? 'front-side folded' : 'front-side' },
+                    h('div', { class: 'pair' },
+                        h('div', { class: 'flap' },
+                            h('div', { class: 'panel', inert: folded },
+                                h('label', { for: 'paper-want' }, 'Long term: what I want'), field('want', { placeholder: mine.want, readonly: shut }), was('want')),
+                            h('div', { 'class': 'under', 'aria-hidden': 'true' }, 'closed until the step is done')),
+                        h('div', { class: 'panel', inert: folded },
+                            h('label', { for: 'paper-need' }, 'Medium term: what I need'), field('need', { placeholder: mine.need, readonly: shut }), was('need'))),
+                    h('div', { class: 'panel last' }, comparing
+                        ? [
+                            h('p', { key: 'done-label', class: 'label' }, 'Short term: done'),
+                            h('p', { key: 'done', class: 'hand-done' }, h('s', null, s.step)),
+                            h('label', { key: 'next-label', for: 'paper-next', style: 'margin-top:8px' }, 'The next step'),
+                            field('next', { key: 'next', placeholder: 'What would you do first, knowing this?' }),
+                        ]
+                        : [
+                            h('label', { key: 'step-label', for: 'paper-step' }, s.log.length ? 'Short term: this step' : 'Short term: the first step'),
+                            field('step', { key: 'step', placeholder: mine.step, readonly: shut }),
+                            lastTime() && h('p', { key: 'last', class: 'was' }, `From last time: ${lastTime()}`),
+                        ]))
+            }
+            const back = () => h('div', { key: 'back', class: 'back-side' }, REVIEW.map(({ id, label }) => h('div', { key: id, class: 'panel' }, h('label', { for: `paper-${id}` }, label), field(id))))
+
+            function render() {
+                const { mode } = s
+                const noteText = id => s[id].trim() ? h('p', null, s[id]) : h('p', { class: 'blank' }, 'nothing written')
+                sync(desk, [
+                    h('div', { key: 'sheets', class: 'sheets' },
+                        h('div', { key: 'sheet', class: 'sheet', style: mode === 'folded' ? 'margin-top:calc(var(--flap, 128px) * -1)' : 'margin-top:0px' },
+                            h('div', { class: 'turner' }, mode === 'back' ? back() : front())),
+                        mode === 'compare' && h('div', { key: 'notes', class: 'notes' }, h('div', { class: 'back-side' },
+                            h('h3', null, 'From the back of the paper'),
+                            REVIEW.map(({ id, label }) => h('div', { key: id }, h('p', { class: 'label' }, label), noteText(id)))))),
+                    mode === 'folded' && s.agent && h('div', { key: 'brief', class: 'brief' },
+                        h('h3', null, 'Four answers before the agent starts'),
+                        h('p', null, 'If you are stuck on one of them, nobody has decided it yet.'),
+                        h('div', { class: 'fields' }, BRIEF.map(({ id, label, hint }) => h('div', { key: id }, h('label', { for: `paper-${id}` }, label), field(id, { placeholder: hint, rows: 2 })))),
+                        h('button', { type: 'button', class: 'btn btn-outline', onclick: copyBrief }, 'Copy the brief')),
+                    s.log.length > 0 && mode !== 'back' && h('ol', { 'key': 'log', 'class': 'log', 'aria-label': 'Steps so far' }, s.log.map((entry, i) => h('li', { key: i }, h('b', null, i + 1), h('span', null, entry.step)))),
+                ])
+                desk.querySelectorAll('textarea').forEach(fit)
+                const flap = desk.querySelector('.flap')
+                if (flap) desk.querySelector('.sheet').style.setProperty('--flap', `${flap.offsetHeight}px`)
+
+                const written = s.want || s.need || s.step
+                paintBar(bar, desk, say, [
+                    mode === 'write' && { text: 'Fold the paper', main: true, off: busy, run: event => fold(event, 'step') },
+                    mode === 'folded' && { text: 'The step is done', main: true, off: busy, run: turnOver },
+                    mode === 'folded' && { text: s.agent ? 'I will do it myself' : 'Give it to an agent', off: busy, run: (event) => {
+                        s.agent = !s.agent
+                        say = s.agent ? 'Spell it out first. Whatever you leave out, the agent will decide for you.' : SAY.folded
+                        save()
+                        render()
+                        if (s.agent && event.detail === 0) document.getElementById('paper-why').focus()
+                    } },
+                    mode === 'back' && { text: 'Unfold and compare', main: true, off: busy, run: unfold },
+                    mode === 'compare' && { text: 'Fold it again', main: true, off: busy, run: event => fold(event, 'next') },
+                    ...(mode === 'write' && !written ? Object.entries(EXAMPLES).map(([text, lines]) => ({ text, run: () => {
+                        Object.assign(s, lines)
+                        say = 'Borrowed. Change anything you like, then fold the paper so that only the last line shows.'
+                        save()
+                    } })) : []),
+                    (mode === 'folded' || mode === 'compare') && { text: 'Copy my paper', off: busy, run: copyPaper },
+                    written && { text: sure ? 'Yes, throw it away' : 'Clean sheet', off: busy, run: () => {
+                        if (!sure) {
+                            sure = true
+                            say = 'That throws away everything on this paper, front and back. Are you sure?'
+                            return
+                        }
+                        sure = false
+                        s = blank()
+                        say = SAY.write
+                        save()
+                    } },
+                ], reveal, render)
+            }
+            render()
+            addEventListener('resize', render)
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(render)
+        }
+
+        // Jumps inside the page glide, but only from the first touch or key on. While the page opens, the scenes are still
+        // growing, and a link from another page straight to one of them would glide to the wrong place.
+        const wake = () => document.documentElement.classList.add('awake')
+        for (const kind of ['pointerdown', 'keydown']) addEventListener(kind, wake, { once: true, capture: true })
+
+        // ==================================================================
+        const card = id => document.querySelector(`#${id} .card`)
+        new Stage(card('dinner'), [760, 470], [360, 500], dinner)
+        new Stage(card('road'), [760, 480], [360, 530], road)
+        foldThePaper(card('paper'))
+    })()
+    </script>
+</body>
+</html>
